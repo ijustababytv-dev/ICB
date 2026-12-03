@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/client/local-api.js"></script>
+<meta charset="utf-8">
+<title>IJustABabyTV · Gingerbread Starting Soon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/gingerbread-starting.css">
+</head>
+<body>
+<div id="stage">
+  <img id="base" class="layer" alt="" src="/assets/gingerbread/base.webp">
+  <div id="snowWrap" class="layer"><canvas id="snow"></canvas></div>
+  <div id="fireWash" class="layer"></div>
+  <img id="flame" class="layer" alt="" src="/assets/gingerbread/flame.webp">
+  <div id="fireGlow" class="layer"></div>
+  <img id="uniL" class="layer uni" alt="" src="/assets/gingerbread/unicorn-left.webp">
+  <img id="uniR" class="layer uni" alt="" src="/assets/gingerbread/unicorn-right.webp">
+  <div id="bulbs"></div>
+  <div id="shine" class="layer"><i></i></div>
+  <div class="layer spark" style="left:474px;top:233px;animation-delay:0s"><b></b></div>
+  <div class="layer spark" style="left:1186px;top:236px;animation-delay:1.7s"><b></b></div>
+  <div class="layer spark" style="left:830px;top:410px;animation-delay:3.4s"><b></b></div>
+  <div id="plaque" class="layer off">
+    <div id="plaqueIn"><div id="cookie"><span id="label">STARTING IN</span><span id="time">5:00</span></div></div>
+  </div>
+</div>
+<script src="/js/client/gingerbread-starting/effects.js"></script>
+<script src="/js/client/gingerbread-starting.js"></script>
+</body>
+</html>

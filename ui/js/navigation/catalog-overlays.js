@@ -50,6 +50,12 @@ window.ICBPageCatalog.push(
             'category': 'overlays'
         },
         {
+            'url': '/gingerbread-starting.html',
+            'label': 'Gingerbread Starting Soon — Overlay',
+            'category': 'overlays',
+            'aliases': 'starting soon christmas holiday cookie countdown timer'
+        },
+        {
             'url': '/hunt.html',
             'label': 'Team Hunt — Overlay',
             'category': 'overlays'

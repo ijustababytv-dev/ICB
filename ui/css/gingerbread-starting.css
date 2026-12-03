@@ -1,0 +1,352 @@
+/* Gingerbread Starting Soon: Baby's 1672x941 art scaled to fill the Meld layer (1920x1080). */
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #140b06;
+}
+#stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1672px;
+    height: 941px;
+    transform-origin: 0 0;
+    overflow: hidden;
+}
+.layer {
+    position: absolute;
+    pointer-events: none;
+}
+#base {
+    left: 0;
+    top: 0;
+    width: 1672px;
+    height: 941px;
+    display: block;
+}
+.off {
+    display: none !important;
+}
+
+/* snow in the window */
+#snowWrap {
+    left: 1300px;
+    top: 40px;
+    width: 275px;
+    height: 445px;
+    -webkit-mask-image: url(/assets/gingerbread/snow-mask.png);
+    mask-image: url(/assets/gingerbread/snow-mask.png);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+#snow {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* standing unicorns: gentle stretch so the cut-out always covers the art below */
+.uni {
+    will-change: transform;
+}
+#uniL {
+    left: 40px;
+    top: 355px;
+    width: 350px;
+    height: 495px;
+    transform-origin: 50% 95%;
+    animation: bobL 3.4s ease-in-out infinite;
+}
+#uniR {
+    left: 1290px;
+    top: 375px;
+    width: 360px;
+    height: 475px;
+    transform-origin: 50% 96%;
+    animation: bobR 3.8s ease-in-out infinite;
+    animation-delay: -1.6s;
+}
+.still .uni {
+    animation: none;
+}
+@keyframes bobL {
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+    18% {
+        transform: scale(1.012, 1);
+    }
+    45% {
+        transform: scale(1, 1.025);
+    }
+    70% {
+        transform: scale(1.004, 1.004);
+    }
+}
+@keyframes bobR {
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+    20% {
+        transform: scale(1.012, 1);
+    }
+    48% {
+        transform: scale(1, 1.025);
+    }
+    72% {
+        transform: scale(1.004, 1.004);
+    }
+}
+
+/* fireplace */
+#flame {
+    left: 690px;
+    top: 540px;
+    width: 285px;
+    height: 185px;
+    mix-blend-mode: screen;
+    transform-origin: 50% 100%;
+    opacity: 0.35;
+}
+#fireGlow {
+    left: 595px;
+    top: 470px;
+    width: 480px;
+    height: 330px;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+        ellipse at 50% 52%,
+        rgba(255, 160, 70, 0.7) 0%,
+        rgba(255, 120, 40, 0.32) 38%,
+        rgba(255, 90, 20, 0) 70%
+    );
+}
+#fireWash {
+    left: 180px;
+    top: 520px;
+    width: 1310px;
+    height: 440px;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+        ellipse at 50% 38%,
+        rgba(255, 140, 50, 0.3) 0%,
+        rgba(255, 110, 40, 0.12) 45%,
+        rgba(255, 90, 30, 0) 72%
+    );
+}
+
+/* twinkling bulbs */
+.bulb {
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    opacity: 0.15;
+    background: radial-gradient(
+        circle,
+        rgba(255, 250, 215, 1) 0%,
+        rgba(255, 215, 120, 0.65) 28%,
+        rgba(255, 170, 60, 0.18) 55%,
+        rgba(255, 150, 40, 0) 72%
+    );
+    animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.08;
+        transform: scale(0.75);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.1);
+    }
+}
+
+/* sign shimmer + sparkles */
+#shine {
+    left: 350px;
+    top: 20px;
+    width: 960px;
+    height: 450px;
+    mix-blend-mode: screen;
+    overflow: hidden;
+    -webkit-mask-image: url(/assets/gingerbread/shine-mask.png);
+    mask-image: url(/assets/gingerbread/shine-mask.png);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+#shine i {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    width: 340px;
+    height: 120%;
+    background: linear-gradient(
+        100deg,
+        rgba(255, 236, 170, 0) 0%,
+        rgba(255, 236, 170, 0.15) 35%,
+        rgba(255, 250, 225, 0.95) 50%,
+        rgba(255, 236, 170, 0.15) 65%,
+        rgba(255, 236, 170, 0) 100%
+    );
+    transform: translateX(-400px);
+    animation: sweep 8s cubic-bezier(0.45, 0.05, 0.4, 1) infinite;
+    animation-delay: 1.5s;
+}
+@keyframes sweep {
+    0% {
+        transform: translateX(-400px);
+    }
+    15% {
+        transform: translateX(1000px);
+    }
+    100% {
+        transform: translateX(1000px);
+    }
+}
+.spark {
+    width: 70px;
+    height: 70px;
+    margin: -35px 0 0 -35px;
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: spark 5s ease-in-out infinite;
+}
+.spark:before,
+.spark:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+}
+.spark:before {
+    width: 70px;
+    height: 6px;
+    margin: -3px 0 0 -35px;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 1), rgba(255, 240, 200, 0) 70%);
+}
+.spark:after {
+    width: 6px;
+    height: 70px;
+    margin: -35px 0 0 -3px;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 1), rgba(255, 240, 200, 0) 70%);
+}
+.spark b {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 235, 190, 0) 70%);
+}
+@keyframes spark {
+    0%,
+    70%,
+    100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg);
+    }
+    80% {
+        opacity: 1;
+        transform: scale(1) rotate(20deg);
+    }
+    90% {
+        opacity: 0;
+        transform: scale(0.5) rotate(40deg);
+    }
+}
+
+/* countdown cookie: left/top/scale come from the dashboard (percent of the art, 100 = normal) */
+#plaque {
+    left: 836px;
+    top: 868px;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+#plaqueIn {
+    transform: translate(-50%, -50%);
+    transform-origin: 0 0;
+}
+#cookie {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 32px 8px;
+    border-radius: 26px;
+    background: radial-gradient(ellipse at 40% 30%, #d08a4a 0%, #b9773d 55%, #9e612c 100%);
+    box-shadow: 0 5px 0 #7b4a20, 0 10px 22px rgba(30, 12, 4, 0.55),
+        inset 0 2px 4px rgba(255, 220, 170, 0.35);
+    font-family: 'Baloo 2', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+    color: #fff7ea;
+    text-shadow: 0 2px 0 rgba(90, 45, 15, 0.45);
+    white-space: nowrap;
+}
+#cookie:before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    bottom: 7px;
+    left: 7px;
+    border: 3px dashed #fff7ea;
+    border-radius: 19px;
+    opacity: 0.95;
+}
+#label {
+    position: relative;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.1;
+    margin-top: 4px;
+}
+#time {
+    position: relative;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+    min-width: 150px;
+    text-align: center;
+}
+#cookie.tick {
+    animation: tick 0.45s ease-out;
+}
+@keyframes tick {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(1.08) rotate(-1.5deg);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+#cookie.paused #time {
+    opacity: 0.7;
+}
+#cookie.live #time {
+    font-size: 44px;
+    padding: 4px 0;
+}
+#cookie.live {
+    animation: liveBounce 1.6s ease-in-out infinite;
+}
+@keyframes liveBounce {
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-6px) scale(1.04);
+    }
+}

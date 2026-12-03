@@ -1,0 +1,38 @@
+/* Gingerbread Starting Soon panel: extras on top of countdown-control.css */
+.fxgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+}
+.fx {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+}
+.fx.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.warn {
+    display: none;
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #4d3d1f;
+    color: #ffe9b8;
+    font-size: 13px;
+    line-height: 1.4;
+}
+.warn.on {
+    display: block;
+}
+@media (max-width: 700px) {
+    .fxgrid {
+        grid-template-columns: 1fr;
+    }
+}

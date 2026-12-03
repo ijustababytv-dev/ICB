@@ -62,7 +62,14 @@ module.exports = function createModel(context, exports) {
             status: 'idle',
             endsAt: 0,
             leftMs: 0,
-            doneAt: 0
+            doneAt: 0,
+            // Gingerbread Starting Soon scenery switches (2026-12-03); other overlays ignore them.
+            fxSnow: true,
+            fxLights: true,
+            fxFire: true,
+            fxShine: true,
+            fxSparkles: true,
+            fxUnicorns: true
         };
     }
 
@@ -112,6 +119,7 @@ module.exports = function createModel(context, exports) {
         'lastTime',
         'lastTz'
     ];
+    const CD_EFFECTS = ['fxSnow', 'fxLights', 'fxFire', 'fxShine', 'fxSparkles', 'fxUnicorns'];
     const CD_THEMES = ['flowtree', 'spooky', 'pink', 'gold', 'fortnite', 'glass', 'custom'];
     const CD_FONTS = [
         'Outfit',
@@ -189,7 +197,8 @@ module.exports = function createModel(context, exports) {
                     'pulseDot',
                     'floaty',
                     'flowBorder',
-                    'celebrate'
+                    'celebrate',
+                    ...CD_EFFECTS
                 ])
                     if (typeof s[k] === 'boolean') c[k] = s[k];
                 for (const k of ['accent1', 'accent2', 'textColor', 'plate'])

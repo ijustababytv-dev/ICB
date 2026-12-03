@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/client/local-api.js"></script>
+<meta charset="utf-8">
+<title>Gingerbread Starting Soon — ICB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/countdown-control.css">
+<link rel="stylesheet" href="/css/gingerbread-control.css">
+<link rel="stylesheet" href="/css/workspace.css">
+<link rel="stylesheet" href="/css/workspace-search.css">
+<link rel="stylesheet" href="/css/workspace-content.css">
+<link rel="stylesheet" href="/css/workspace-responsive.css">
+<script src="/js/client/navigation/catalog-tools.js"></script>
+<script src="/js/client/navigation/catalog-overlays.js"></script>
+<script src="/js/client/navigation/catalog-trackers.js"></script>
+<script src="/js/client/navigation/model.js"></script>
+</head>
+<body data-workspace="true">
+<aside class="workspace-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+<div class="workspace-main"><div class="workspace-topbar" id="workspace-topbar"></div><div class="workspace-page">
+<div class="top">
+  <div><h1>🍪 <span>Gingerbread Starting Soon</span></h1><div class="sub">Run the cookie timer on your gingerbread starting screen: start it, change what it says, move it, and switch the effects.</div></div>
+  <div class="spacer"></div>
+  <span class="health" id="health">connecting…</span>
+</div>
+
+<div class="cols">
+<div>
+  <div class="card">
+    <h2>Preview</h2>
+    <div class="prev" id="prev"><iframe id="pf"></iframe></div>
+    <div class="note" style="margin-top:8px">Add this as a full-screen Browser layer in Meld (1920×1080).</div>
+    <div class="url" style="margin-top:6px"><input type="text" id="url" readonly><button id="copyBtn">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Timer <span class="state" id="state">idle</span></h2>
+    <div class="big" id="left">--:--</div>
+    <div class="row">
+      <label>Minutes</label><input type="number" id="mins" min="0" max="1440" style="width:90px">
+      <button class="btn-go" data-do="startMins">▶ Start</button>
+    </div>
+    <div class="chips" style="margin-bottom:8px" id="quick">
+      <button class="chip" data-min="1">1</button><button class="chip" data-min="3">3</button><button class="chip" data-min="5">5</button>
+      <button class="chip" data-min="10">10</button><button class="chip" data-min="15">15</button><button class="chip" data-min="30">30</button>
+    </div>
+    <div class="row">
+      <label>Or count down to</label><input type="time" id="clock">
+      <select id="tz">
+        <option value="America/Chicago">Central (CST/CDT)</option><option value="America/New_York">Eastern</option><option value="America/Denver">Mountain</option>
+        <option value="America/Los_Angeles">Pacific</option><option value="Europe/London">UK</option><option value="UTC">UTC</option>
+      </select>
+      <button class="btn-go" data-do="startClock">▶ Start</button>
+    </div>
+    <div class="note">If that time already passed today, it counts down to tomorrow. A clock time also survives a Meld refresh.</div>
+    <div class="row" style="margin-top:12px">
+      <button id="pauseBtn" data-do="pauseResume">⏸ Pause</button>
+      <button data-add="60000">+1 min</button><button data-add="300000">+5 min</button><button data-add="-60000">−1 min</button>
+      <button data-act="finish">🎉 Going live now</button>
+      <button class="btn-danger" data-act="reset">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Cookie text</h2>
+    <div class="row"><label>Top line</label><input type="text" data-k="heading" placeholder="STARTING IN"></div>
+    <div class="row"><label>At zero (big)</label><input type="text" data-k="endText" placeholder="Going live!"></div>
+    <div class="row"><label>At zero (top line)</label><input type="text" data-k="endSub" placeholder="GET COZY"></div>
+    <div class="chips"><button class="chip" id="textDefault">Reset to the original words</button></div>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <h2>Show or hide the cookie</h2>
+    <div class="row"><label>Before you start</label><select data-k="idleShow"><option value="zeros">Show 0:00</option><option value="dim">Show it faded</option><option value="hide">Hide the cookie</option></select></div>
+    <div class="row"><label>Hide after zero</label><input type="range" min="0" max="600" step="5" data-k="hideAfter"><span class="val" data-v="hideAfter" data-u="s"></span></div>
+    <div class="note">0 = the "Going live!" cookie stays up until you press Reset.</div>
+  </div>
+
+  <div class="card">
+    <h2>Cookie size & place</h2>
+    <div class="row"><label>Size</label><input type="range" min="50" max="250" step="5" data-k="scale"><span class="val" data-v="scale" data-u="%"></span></div>
+    <div class="row"><label>Across</label><input type="range" min="0" max="100" step="0.5" data-k="x"><span class="val" data-v="x" data-u="%"></span></div>
+    <div class="row"><label>Down</label><input type="range" min="0" max="100" step="0.5" data-k="y"><span class="val" data-v="y" data-u="%"></span></div>
+    <div class="chips"><button class="chip" data-spot="50,92,100">On the hearth (original)</button><button class="chip" data-spot="50,55,150">Middle, bigger</button><button class="chip" data-spot="50,30,130">Under the sign</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Effects</h2>
+    <div class="warn" id="fxWait">These switches start working after the next cloud release (release.ps1). Until then every effect stays on.</div>
+    <div class="fxgrid">
+      <label class="fx"><span>❄️ Snow in the window</span><label class="sw"><input type="checkbox" data-fx="fxSnow"><span></span></label></label>
+      <label class="fx"><span>💡 Twinkle lights</span><label class="sw"><input type="checkbox" data-fx="fxLights"><span></span></label></label>
+      <label class="fx"><span>🔥 Fireplace flicker</span><label class="sw"><input type="checkbox" data-fx="fxFire"><span></span></label></label>
+      <label class="fx"><span>✨ Sign shimmer</span><label class="sw"><input type="checkbox" data-fx="fxShine"><span></span></label></label>
+      <label class="fx"><span>⭐ Sparkles</span><label class="sw"><input type="checkbox" data-fx="fxSparkles"><span></span></label></label>
+      <label class="fx"><span>🦄 Unicorns bounce</span><label class="sw"><input type="checkbox" data-fx="fxUnicorns"><span></span></label></label>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="/js/client/navigation/search.js"></script>
+<script src="/js/client/navigation/shell.js"></script>
+<script src="/js/client/navigation/recent.js"></script>
+<script src="/js/client/navigation/directory-view.js"></script>
+<script src="/js/client/gingerbread-control.js"></script>
+</div></div>
+</body>
+</html>

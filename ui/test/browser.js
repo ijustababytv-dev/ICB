@@ -58,6 +58,8 @@ async function main() {
             'tradeup-board',
             'walkers',
             'ocean-fish-control',
+            'gingerbread-control',
+            'gingerbread-starting',
             'ocean-fish',
             'stream-frame-control',
             'stream-frame',
@@ -116,6 +118,8 @@ async function main() {
                     await staticPage.close();
                 }
             }
+            if (name === 'gingerbread-starting')
+                await require('./gingerbread').verifyGingerbread(page, json);
             if (name === 'unicorn-jar') {
                 const state = await page.evaluate(
                     '({ engine: !!window.ICBJar.engine, width: window.ICBJar.canvas.width, imageLoaded: window.ICBJar.UNI.complete && window.ICBJar.UNI.naturalWidth > 0 })'

@@ -60,6 +60,12 @@ window.ICBPageCatalog = [
         'category': 'stream'
     },
     {
+        'url': '/gingerbread-control.html',
+        'label': 'Gingerbread Starting Soon — Dashboard',
+        'category': 'stream',
+        'aliases': 'starting soon christmas holiday cookie countdown timer'
+    },
+    {
         'url': '/giveaway-report.html',
         'label': 'Daily Activity Reports',
         'category': 'reports'
