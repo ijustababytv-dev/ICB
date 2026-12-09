@@ -682,7 +682,10 @@
     {
       "id": "poke-bowl",
       "name": "Poke Bowl",
-      "image": "poke_bowl.png",
+      "image": "POKE_BOWL_ICON.png",
+      "layout": "icon-under",
+      "valueColor": "#ffffff",
+      "_note_2026_12_09": "2026-12-09: icon-under look (POKE_BOWL_ICON.png). Old framed art poke_bowl.png kept; to go back set image poke_bowl.png and remove layout/valueColor.",
       "tokens": [
         "itemtype_c_poke"
       ],
