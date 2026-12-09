@@ -1274,13 +1274,19 @@
         "layout": "icon-under",
         "valueColor": "#ffffff",
         "tokens": [
-            "itemtype_bug_cicada_u"
+            "itemtype_bug_cicadau"
         ],
         "direction": "gained",
         "eventSource": "inventory",
         "mode": "lifetime",
         "visible": true,
-        "_note_2026_12_10": "Built 2026-12-10. Baby asked for a starred Cerulean Cicada tracker and gave the item name bug_cicada_u (stored as itemtype_bug_cicada_u). NOT yet seen in a real log line - other bug tokens look like itemtype_bug_crabr (no underscore before the rarity letter), so if nothing counts, check the real token on the first catch. Count up, lifetime, Inventory gained only. Icon-under look."
+        "_note_2026_12_10": "Built 2026-12-10. Baby asked for a starred Cerulean Cicada tracker and gave the item name bug_cicada_u. Token corrected 2026-12-09 to itemtype_bug_cicadau (no underscore before the rarity letter), confirmed in 5 real log lines such as 'Inventory gained: itemtype_bug_cicadau x1' (2026-12-08). Do not change it back to itemtype_bug_cicada_u: that token never appears in the log. Bridge lines carry no star marker, so starred and plain catches both count. Count up, lifetime, Inventory gained only. Icon-under look; its page ignores valueBox, kept only because every card must define one.",
+        "valueBox": {
+            "left": 26.33,
+            "top": 52.6,
+            "width": 46.98,
+            "height": 25.5
+        }
     },
     {
         "id": "brightshroom",
@@ -1295,7 +1301,34 @@
         "eventSource": "inventory",
         "mode": "lifetime",
         "visible": true,
-        "_note_2026_12_10": "Built 2026-12-10. Baby gave token itemtype_forage_mushroom_brightshroom and a picture. Gathering default: count up, lifetime, Inventory gained only. Icon-under look. Token not yet seen in a real log line - spot-check on the first pick."
+        "_note_2026_12_10": "Built 2026-12-10. Baby gave token itemtype_forage_mushroom_brightshroom and a picture. Gathering default: count up, lifetime, Inventory gained only. Icon-under look; its page ignores valueBox, kept only because every card must define one. Token confirmed 2026-12-09 in 87 real log lines such as 'Inventory gained: itemtype_forage_mushroom_brightshroom x1' (2026-11-16).",
+        "valueBox": {
+            "left": 26.33,
+            "top": 52.6,
+            "width": 46.98,
+            "height": 25.5
+        }
+    },
+    {
+        "id": "staircase-mushroom",
+        "name": "Staircase Mushroom",
+        "image": "STAIRCASE_MUSHROOM_ICON.png",
+        "layout": "icon-under",
+        "valueColor": "#ffffff",
+        "tokens": [
+            "itemtype_forage_mushroom_staircase"
+        ],
+        "direction": "gained",
+        "eventSource": "inventory",
+        "mode": "lifetime",
+        "visible": true,
+        "_note_2026_12_10": "Built 2026-12-10. Baby gave token itemtype_forage_mushroom_staircase and a picture. Gathering default: count up, lifetime, Inventory gained only. Icon-under look; its page ignores valueBox, kept only because every card must define one. Token confirmed 2026-12-09 in 425 real log lines such as 'Inventory gained: itemtype_forage_mushroom_staircase x1' (2026-11-07).",
+        "valueBox": {
+            "left": 26.33,
+            "top": 52.6,
+            "width": 46.98,
+            "height": 25.5
+        }
     }
   ]
 }

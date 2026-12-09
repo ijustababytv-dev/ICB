@@ -123,16 +123,16 @@ window.ICBPageCatalog.push(
             'aliases': 'palia gold money profit manual counter'
         },
         {
-            'url': '/cerulean-cicada.html',
-            'label': 'Cerulean Cicada — Bug Tracker',
-            'category': 'overlays',
-            'aliases': 'palia bug cicada cerulean bahari bay star starred counter'
-        },
-        {
             'url': '/brightshroom.html',
             'label': 'Brightshroom — Foraging Tracker',
             'category': 'overlays',
             'aliases': 'palia forage foraging mushroom brightshroom counter'
+        },
+        {
+            'url': '/staircase-mushroom.html',
+            'label': 'Staircase Mushroom — Foraging Tracker',
+            'category': 'overlays',
+            'aliases': 'palia forage foraging mushroom staircase counter'
         },
         {
             'url': '/sandy-paws-presents.html',
@@ -140,6 +140,12 @@ window.ICBPageCatalog.push(
             'category': 'overlays',
             'aliases':
                 'palia winterlights winter snowman sandy paws present presents resource inventory counter'
+        },
+        {
+            'url': '/cerulean-cicada.html',
+            'label': 'Cerulean Cicada — Bug Tracker',
+            'category': 'overlays',
+            'aliases': 'palia bug cicada cerulean blue uncommon starred catch counter'
         },
         {
             'url': '/ramen-plush.html',

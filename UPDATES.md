@@ -2,9 +2,11 @@
 
 ## New Features
 
+- 2026-12-10: New Staircase Mushroom tracker (/staircase-mushroom.html): counts Staircase Mushrooms foraged (itemtype_forage_mushroom_staircase), counting up for life, in the picture-with-number-underneath look. Needs the cloud release and a clean ICB restart.
+
 - 2026-12-10: New Brightshroom tracker (/brightshroom.html): counts Brightshrooms foraged (itemtype_forage_mushroom_brightshroom), counting up for life, in the picture-with-number-underneath look. Needs the cloud release and a clean ICB restart.
 
-- 2026-12-10: New Cerulean Cicada tracker (/cerulean-cicada.html): counts Cerulean Cicadas caught (item itemtype_bug_cicada_u), counting up for life, in the new picture-with-number-underneath look. Needs the cloud release and a clean ICB restart; the item name still needs checking on the first real catch.
+- 2026-12-10: New Cerulean Cicada tracker (/cerulean-cicada.html): counts Cerulean Cicadas caught (item itemtype_bug_cicada_u), counting up for life, in the picture-with-number-underneath look. Needs the cloud release and a clean ICB restart; the item name still needs checking on the first real catch.
 
 - 2026-12-09: New Sandy Paws Presents tracker (/sandy-paws-presents.html): counts Sandy Paws presents collected (itemtype_winterlights_snowmanpresent), counting up for life. Needs the cloud release and a clean ICB restart before the number shows.
 
