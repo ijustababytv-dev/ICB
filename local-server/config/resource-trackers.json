@@ -244,7 +244,10 @@
     {
       "id": "sashimi",
       "name": "Sashimi",
-      "image": "SASHIMI_NEW.png",
+      "image": "SASHIMI_ICON.png",
+      "layout": "icon-under",
+      "valueColor": "#ffffff",
+      "_note_2026_12_09": "2026-12-09: icon-under look (SASHIMI_ICON.png). Old framed art SASHIMI_NEW.png kept; to go back set image SASHIMI_NEW.png and remove layout/valueColor.",
       "tokens": [
         "itemtype_c_sashimi"
       ],
