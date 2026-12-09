@@ -123,6 +123,13 @@ window.ICBPageCatalog.push(
             'aliases': 'palia gold money profit manual counter'
         },
         {
+            'url': '/sandy-paws-presents.html',
+            'label': 'Sandy Paws Presents — Resource Tracker',
+            'category': 'overlays',
+            'aliases':
+                'palia winterlights winter snowman sandy paws present presents resource inventory counter'
+        },
+        {
             'url': '/ramen-plush.html',
             'label': 'Ramen Plush — Cooking & Plush Tracker',
             'category': 'overlays',

@@ -2,6 +2,8 @@
 
 ## New Features
 
+- 2026-12-09: New Sandy Paws Presents tracker (/sandy-paws-presents.html): counts Sandy Paws presents collected (itemtype_winterlights_snowmanpresent), counting up for life. Needs the cloud release and a clean ICB restart before the number shows.
+
 - 2026-11-19: New Chappa's tracker (/chappas.html): counts chappa meat from looted kills, all 3 chappa types together, counting up for life. Needs the cloud release and a clean ICB restart before the number shows; no commits made.
 
 - 2026-11-16: Tracker artwork position and number colour now come from this computer's config for cards the cloud already knows, so a new art swap (e.g. Infected Essence GOAL, Clay) lines up and uses dark text on light panels right after an ICB restart, without waiting for a cloud release. Counts, modes and counting rules still come from the cloud.
