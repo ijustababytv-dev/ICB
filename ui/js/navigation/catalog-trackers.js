@@ -126,7 +126,14 @@ window.ICBPageCatalog.push(
             'url': '/sandy-paws-presents.html',
             'label': 'Sandy Paws Presents — Resource Tracker',
             'category': 'overlays',
-            'aliases': 'palia winterlights winter snowman sandy paws present presents resource inventory counter'
+            'aliases':
+                'palia winterlights winter snowman sandy paws present presents resource inventory counter'
+        },
+        {
+            'url': '/cerulean-cicada.html',
+            'label': 'Cerulean Cicada — Bug Tracker',
+            'category': 'overlays',
+            'aliases': 'palia bug cicada cerulean blue uncommon starred catch counter'
         },
         {
             'url': '/ramen-plush.html',
