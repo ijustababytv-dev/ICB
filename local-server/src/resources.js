@@ -20,6 +20,7 @@ function withLocalLook(card) {
         if (card[key] !== undefined && definition[key] !== undefined) look[key] = definition[key];
     }
     if (definition.valueColor !== undefined) look.valueColor = definition.valueColor;
+    if (definition.layout !== undefined) look.layout = definition.layout;
     if (Array.isArray(card.slots) && Array.isArray(definition.slots)) {
         look.slots = card.slots.map((slot) => {
             const box = definition.slots.find((item) => item.id === slot.id)?.valueBox;
