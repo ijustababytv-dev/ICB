@@ -179,12 +179,14 @@
                 showVal(k, el.value);
                 saveSoon(k, Number(el.value));
             };
+
         else if (el.tagName === 'SELECT')
             el.onchange = function () {
                 var o = {};
                 o[k] = el.value;
                 save(o);
             };
+
         else
             el.oninput = function () {
                 saveSoon(k, el.value);
