@@ -57,7 +57,7 @@ test('configured Sushi counts inventory gains once and ignores losses, lockbox a
     const definition = definitions.cards.find((card) => card.id === 'sushi');
     const card = { ...definition, count: definition.startAt };
     const state = { cards: [card] };
-    assert.equal(card.image, 'Sushi.png');
+    assert.equal(card.image, 'SUSHI_ICON.png');
     assert.equal(card.count, 100);
     applyResourceEvent(state, gameFact('Inventory gained: itemtype_c_sushi (2*) x4'));
     assert.equal(card.count, 99);
