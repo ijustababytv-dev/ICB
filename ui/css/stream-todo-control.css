@@ -1,0 +1,15 @@
+#items .item { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+#items .item input[type=text] { flex: 1; }
+#items .item.done input[type=text] { text-decoration: line-through; color: var(--dim); }
+#items .n { width: 26px; color: var(--dim); text-align: right; }
+#items .empty { color: var(--dim); padding: 8px 0; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.pv { cursor: pointer; border-radius: 12px; padding: 6px; border: 2px solid transparent; background: #130d1b; text-align: center; font-size: 12px; color: var(--dim); }
+.pv.on { border-color: var(--accent); color: var(--text); }
+.pv .mini { border-radius: 10px; padding: 6px 8px 8px; text-align: left; font-size: 12px; margin-bottom: 4px; }
+.pv .mini .tbar { height: 6px; margin-bottom: 4px; }
+.pv .mini .ttitle { font-weight: 800; letter-spacing: 2px; font-size: 11px; }
+.pv .mini div.l { font-size: 11px; margin-top: 2px; }
+.pv .custom { background: #140f1c; color: #fff; border: 3px solid #3a2d4d; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.tabs button.on { border-color: var(--accent); background: var(--panel); font-weight: 700; }

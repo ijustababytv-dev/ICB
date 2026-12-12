@@ -2,6 +2,7 @@
 const walkers = require('../walkers');
 const avatars = require('../avatars');
 const neonChat = require('../neon-chat');
+const streamTodo = require('../stream-todo');
 const { partyDecode } = require('../domain/chat-text');
 const { parseIntent } = require('../domain/feature-intents');
 const feed = require('../cloud/state-feed');
@@ -14,15 +15,14 @@ function relayChat(data, metadata = {}) {
     neonChat.neonChatRelay(data, parts);
     walkers.walkerChat(data.sender, parts, false);
     avatars.avChat(data.sender, parts);
-    const intent = parseIntent(
-        partyDecode(
-            parts
-                .filter((part) => part.t === 'text')
-                .map((part) => part.v)
-                .join(' ')
-        ),
-        feed.intents()
+    const text = partyDecode(
+        parts
+            .filter((part) => part.t === 'text')
+            .map((part) => part.v)
+            .join(' ')
     );
+    streamTodo.todoChatRelay(data, text);
+    const intent = parseIntent(text, feed.intents());
     if (!intent) return;
     const source = metadata.source_id
         ? [metadata.platform || 'twitch', 'command', metadata.source_id].join(':')

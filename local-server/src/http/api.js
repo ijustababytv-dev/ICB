@@ -54,6 +54,8 @@ async function handleApi(req, res, url) {
         return require('../routes/activity').handleActivityApi(req, res, url);
     if (path === '/api/sprites/import-local' && req.method === 'POST')
         return require('../inputs/sprite-import').handleSpriteImport(req, res);
+    if (path === '/api/stream-todo')
+        return require('../stream-todo').handleStreamTodoApi(req, res, path, req.method, url);
     if (path === '/api/neonchat')
         return require('../neon-chat').handleNeonChatApi(req, res, path, req.method, url);
     if (req.method === 'GET' && path.startsWith('/api/walkers/'))

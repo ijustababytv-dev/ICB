@@ -1,0 +1,15 @@
+html, body { margin: 0; background: transparent; overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; }
+#panel { display: inline-block; min-width: 260px; max-width: 100%; padding: 14px 20px; border-radius: 18px; box-sizing: border-box; }
+#bar { display: none; }
+#title { font-weight: 800; letter-spacing: 3px; margin-bottom: 8px; }
+#list { list-style: none; margin: 0; padding: 0; }
+#list li { display: flex; gap: 10px; margin: 6px 0; line-height: 1.2; }
+#list .num { min-width: 1.6em; opacity: 0.8; }
+#list .box { min-width: 1.1em; }
+#list li.done .txt { text-decoration: line-through; }
+#list li.done { opacity: 0.85; }
+.hidden { display: none; }
+body, #panel, #list li { text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 2px #000; }
+#panel.tt #bar { display: block; }
+#panel.tt #title { color: var(--ac); }
+#panel.tt-valentine, #panel.tt-valentine #list li { text-shadow: none; }

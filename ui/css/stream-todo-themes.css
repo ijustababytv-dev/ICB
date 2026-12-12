@@ -1,0 +1,13 @@
+/* Theme colours: --bg panel, --fg text, --ac title and border, --bar top strip. Used by the overlay and dashboard previews. */
+.tt { background: var(--bg); color: var(--fg); border: 3px solid var(--ac); }
+.tt .tbar { display: block; height: 10px; border-radius: 6px; margin: 0 0 8px; background: var(--bar); }
+.tt .ttitle { color: var(--ac); }
+.tt-candy-cane { --bg: #0f3d2a; --fg: #ffffff; --ac: #e63946; --bar: repeating-linear-gradient(45deg, #e63946 0 12px, #fff 12px 24px); }
+.tt-winterlights { --bg: #10193a; --fg: #ffe9a8; --ac: #ffcf5c; --bar: linear-gradient(90deg, #ffcf5c, #ff8fd8, #7fd6ff, #ffcf5c); box-shadow: 0 0 22px rgba(255, 207, 92, 0.45); }
+.tt-cabin { --bg: #4a2f1d; --fg: #f7e8d0; --ac: #d98c4a; --bar: repeating-linear-gradient(90deg, #6b4429 0 18px, #5a3822 18px 20px); }
+.tt-gingerbread { --bg: #7a4a26; --fg: #fff6e5; --ac: #ffffff; --bar: repeating-linear-gradient(90deg, #fff 0 8px, transparent 8px 16px); }
+.tt-frosted { --bg: rgba(27, 58, 92, 0.55); --fg: #eaf6ff; --ac: #bfe6ff; --bar: linear-gradient(#bfe6ff, #8fc7ee); backdrop-filter: blur(6px); }
+.tt-neon { --bg: #140f1c; --fg: #ffffff; --ac: #ff8fd8; --bar: linear-gradient(90deg, #ff8fd8, #58f0c0); box-shadow: 0 0 18px rgba(255, 143, 216, 0.5); }
+.tt-mistletoe { --bg: #4a0f1f; --fg: #fbeecb; --ac: #e0b44c; --bar: linear-gradient(90deg, #e0b44c, #fbeecb, #e0b44c); }
+.tt-valentine { --bg: #ffd9e6; --fg: #5a1f3a; --ac: #e85d93; --bar: linear-gradient(90deg, #e85d93, #ffb3cf); }
+.tt-halloween { --bg: #17121f; --fg: #ffe3c2; --ac: #ff8a1f; --bar: linear-gradient(90deg, #ff8a1f, #7be08a); }

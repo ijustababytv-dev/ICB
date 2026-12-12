@@ -26,7 +26,7 @@
       "id": "essence",
       "name": "Infected Essence",
       "image": "ESSENCE_ICON.png",
-      "layout": "icon-under",
+      "layout": "icon-over",
       "tokens": [
         "itemtype_echo_essence"
       ],
@@ -37,13 +37,14 @@
       "visible": true,
       "_note_2026_11_16": "Changed 2026-11-16. Baby: set an amount and have the Infected Essence card count DOWN as she collects essence until it hits 0. Was a lifetime card mirroring the live Infected Essence total; now a countdown: direction gained + eventSource inventory + mode countdown, raw quantity (no countEvents) so every essence collected takes that many off (stack of 5 = -5), floors at 0. Set the amount on the dashboard with 'Set & restock now' (batch size). startAt 100 is only a placeholder until she sets her own. The separate live Infected Essence total (reconciliation panel) is NOT touched - only this card changed. Countdown cards restock to their batch size on a collector restart (house behaviour).",
       "valueColor": "#ffffff",
+      "_note_2026_12_10": "2026-12-10: animated icon-over look (same ESSENCE_ICON.png): floats/glows, number sits on the heart (valueBox = % of the picture), pops and hops when the count changes; ?anim=0 turns motion off. Still a countdown.",
       "_note_2026_12_09": "2026-12-09: switched to the simple icon-under look (ESSENCE_ICON.png, white number). Old framed art ESSENCE.png kept on disk; to go back set image ESSENCE.png, remove the layout field, valueColor #4a1466.",
       "_note_2026_11_16_art": "Art replaced 2026-11-16 with the new 'Infected Essence GOAL' card (same ESSENCE.png file name, 1774x887). Panel moved, so valueBox re-measured: cream panel detected by colour (core 494-1263 x 448-731 px), then centred by hand on the visible panel (centre x 891.7px, y 589px of 1774x887) and checked with an overlay. valueColor dark purple because the panel is cream. Counting unchanged (countdown, see _note_2026_11_16).",
       "valueBox": {
-        "left": 28,
-        "top": 50.73,
-        "width": 44.53,
-        "height": 31.34
+        "left": 33,
+        "top": 53,
+        "width": 40,
+        "height": 24
       }
     },
     {
@@ -1250,8 +1251,8 @@
     {
         "id": "sandy-paws-presents",
         "name": "Sandy Paws Presents",
-        "image": "SANDY_PAWS_ICON.png",
-        "layout": "icon-under",
+        "image": "SANDY_PAWS_GIFT.png",
+        "layout": "icon-over",
         "tokens": [
             "itemtype_winterlights_snowmanpresent"
         ],
@@ -1259,12 +1260,13 @@
         "eventSource": "inventory",
         "mode": "lifetime",
         "visible": true,
+        "_note_2026_12_10": "2026-12-10: animated icon-over look (SANDY_PAWS_GIFT.png): gift floats/glows, number sits on the gift (valueBox = % of the picture), pops and hops when the count changes; ?anim=0 turns motion off. Older looks: SANDY_PAWS_ICON.png (icon-under) and the framed SANDY_PAWS_PRESENTS.png.",
         "_note_2026_12_09": "Built 2026-12-09. Baby gave token itemtype_winterlights_snowmanpresent (the database alias item_winterlights_snowman_present was dropped: bridge log tokens always use the itemtype_ prefix) and card art SANDY_PAWS_PRESENTS.png 1671x941. Gathering default: count up, lifetime, Inventory gained only. Token not yet seen in a real log line - spot-check on the first present. Number panel measured on the cream panel and checked with an overlay.",
         "valueBox": {
-            "left": 26.33,
-            "top": 52.6,
-            "width": 46.98,
-            "height": 25.5
+            "left": 24,
+            "top": 57,
+            "width": 52,
+            "height": 28
         }
     },
     {

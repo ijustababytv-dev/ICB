@@ -18,3 +18,21 @@ test('cards without a layout keep the framed art look', () => {
     assert.match(html, /id="box"/);
     assert.doesNotMatch(html, /id="num"/);
 });
+
+test('icon-over cards put the number on the picture and animate', () => {
+    const html = renderResourceCardPage(
+        { ...card, layout: 'icon-over', valueBox: { left: 20, top: 50, width: 60, height: 25 } },
+        new URLSearchParams()
+    );
+    assert.match(html, /id="box"/);
+    assert.match(html, /<span id="num">7<\/span>/);
+    assert.match(html, /@keyframes float/);
+});
+
+test('icon-over motion can be switched off with anim=0', () => {
+    const html = renderResourceCardPage(
+        { ...card, layout: 'icon-over' },
+        new URLSearchParams('anim=0')
+    );
+    assert.doesNotMatch(html, /animation:float/);
+});

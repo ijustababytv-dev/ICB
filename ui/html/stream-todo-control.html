@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/client/local-api.js"></script>
+<meta charset="utf-8">
+<title>Stream To-do — ICB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/neon-chat-control.css">
+<link rel="stylesheet" href="/css/stream-todo-control.css">
+<link rel="stylesheet" href="/css/stream-todo-themes.css">
+<link rel="stylesheet" href="/css/workspace.css">
+<link rel="stylesheet" href="/css/workspace-search.css">
+<link rel="stylesheet" href="/css/workspace-content.css">
+<link rel="stylesheet" href="/css/workspace-responsive.css">
+<script src="/js/client/navigation/catalog-tools.js"></script>
+<script src="/js/client/navigation/catalog-overlays.js"></script>
+<script src="/js/client/navigation/catalog-trackers.js"></script>
+<script src="/js/client/navigation/model.js"></script>
+</head>
+<body data-workspace="true">
+<aside class="workspace-sidebar" id="workspace-sidebar" aria-label="Workspace navigation"></aside>
+<div class="workspace-main"><div class="workspace-topbar" id="workspace-topbar"></div><div class="workspace-page">
+<div class="top">
+  <div>
+    <h1>✅ <span>Stream To-do</span></h1>
+    <div class="sub">A to-do list for your stream. One list per game. Add items here, or type <b>!todo add Water crops</b> and <b>!todo 1 done</b> in chat (only you can).</div>
+  </div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2 id="listHeading">Your list</h2>
+      <div class="row"><input type="text" id="newText" maxlength="100" placeholder="Add something to the list…" style="flex:1"><button class="btn-accent" id="addBtn">Add</button></div>
+      <div id="items"></div>
+      <div class="row"><button id="clearDone">Clear finished</button><button id="clearAll">Clear everything</button><button id="removeList">Delete this list</button></div>
+    </div>
+    <div class="card">
+      <h2>Chat</h2>
+      <div class="switchrow"><label class="switch"><input type="checkbox" id="chatOn"><span></span></label> Chat commands (!todo)</div>
+      <div class="row"><label>Your chat name</label><input type="text" id="streamerName" maxlength="40"></div>
+      <div class="row"><label>!todo goes to</label><select id="active"></select></div>
+      <div class="note">Plain <b>!todo</b> uses the list chosen in "!todo goes to" (marked with a star). <b>!todo2 add text</b> or <b>!todo2 1 done</b> always uses list 2. <b>!todo list 2</b> switches the plain one.</div>
+      <div class="note">Commands: add text · 1 done · 1 undo · 1 remove · edit 1 new text · clear done</div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Meld layer for this list</h2>
+      <div class="url"><code id="url"></code><button class="btn-sm" id="copy">Copy</button></div>
+      <div class="note">Add as a Browser layer in Meld, one per game. The background is see-through.</div>
+    </div>
+    <div class="card">
+      <h2>Theme</h2>
+      <div id="themes" class="themes"></div>
+      <div class="note">Pick a look for this list. "Custom colours" uses the colour boxes below.</div>
+    </div>
+    <div class="card">
+      <h2>Look</h2>
+      <div class="switchrow"><label class="switch"><input type="checkbox" id="visible"><span></span></label> Show this list on stream</div>
+      <div class="row"><label>Title</label><input type="text" id="title" maxlength="30"></div>
+      <div class="row"><label>Text size</label><input type="range" id="textSize" min="12" max="72"></div>
+      <div class="row"><label>Text colour</label><input type="color" id="textColor"><label>Done colour</label><input type="color" id="doneColor"></div>
+      <div class="row"><label>Panel colour</label><input type="color" id="panelColor"><label>Panel strength</label><input type="range" id="panelOpacity" min="0" max="100"></div>
+      <div class="note">Colours only apply to "Custom colours".</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/js/client/navigation/search.js"></script>
+<script src="/js/client/navigation/shell.js"></script>
+<script src="/js/client/navigation/recent.js"></script>
+<script src="/js/client/navigation/directory-view.js"></script>
+<script src="/js/client/stream-todo-themes.js"></script>
+<script src="/js/client/stream-todo-control.js"></script>
+</div></div>
+</body>
+</html>

@@ -112,6 +112,12 @@ window.ICBPageCatalog = [
         'category': 'overlays'
     },
     {
+        'url': '/stream-todo-control.html',
+        'label': 'Stream To-do — Dashboard',
+        'category': 'overlays',
+        'aliases': 'todo to-do list tasks checklist'
+    },
+    {
         'url': '/newsticker-control.html',
         'label': 'News Ticker — Dashboard',
         'category': 'overlays'

@@ -3,11 +3,15 @@
 const mViewsCollection = require('./collection');
 const mDomainHtml = require('../domain/html');
 const mViewsResourceIcon = require('./resource-icon');
+const mViewsResourceIconOver = require('./resource-icon-over');
 
 /** Ship resource artwork in HTML and keep live values in the polling overlay. */
 function renderResourceCardPage(card, query) {
     if (Array.isArray(card.slots)) return mViewsCollection.renderCollectionCardPage(card, query);
     if (card.layout === 'icon-under') return mViewsResourceIcon.renderIconCardPage(card, query);
+    if (card.layout === 'icon-over') {
+        return mViewsResourceIconOver.renderIconOverCardPage(card, query);
+    }
     const width = Math.max(120, Number(query.get('w')) || 620);
     const box = card.valueBox || { left: 30, top: 45, width: 55, height: 30 };
     const hasSecondary = Boolean(card.secondary);
