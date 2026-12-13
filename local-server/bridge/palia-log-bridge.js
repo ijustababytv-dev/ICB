@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { OwnEventClassifier, formatEventLine } = require('./bridge-core');
+const { SkillTracker } = require('./skill-events');
 
 // ---------------------------------------------------------------------
 // Config
@@ -56,6 +57,7 @@ function saveState(state) {
 
 let state = loadState();
 let classifier = new OwnEventClassifier();
+let skills = new SkillTracker();
 let quietPolls = 0;
 
 function log(msg) {
@@ -123,6 +125,7 @@ function readNewLines() {
         };
         saveState(state);
         classifier = new OwnEventClassifier(); // fresh game session = fresh context
+        skills = new SkillTracker();
         return [];
     }
 
@@ -173,6 +176,11 @@ function pollOnce() {
         let newEvents = 0;
         for (const line of lines) {
             classifier.feed(line);
+            const skillEvent = skills.feed(line);
+            if (skillEvent) {
+                emitEvent(skillEvent);
+                newEvents++;
+            }
             for (const evt of classifier.flush(false)) {
                 emitEvent(evt);
                 newEvents++;

@@ -2,6 +2,7 @@
 
 ## New Features
 
+- 2026-12-13: Spellcrafting skill tracker (`/spellcrafting.html`, animated: the level sits on the icon). The Palia log bridge now reads skill level-ups; each Spellcrafting level-up adds 1. The game's own number is one below the level you see, so set the start number on the dashboard to your on-screen level (7 today). Needs the bridge restarted (`start-palia-bridge.bat`), a clean ICB restart and a cloud release for the new card.
 - 2026-12-10: Stream To-do list. One list per game (up to 4), each with its own Meld layer (`http://127.0.0.1:8790/stream-todo.html?list=1`, `?list=2`...) and its own theme: Candy Cane Christmas, Winterlights Glow, Cozy Cabin, Gingerbread, Frosted Snowfall, Neon Holiday, Mistletoe & Gold, Valentine / Spring, Halloween Spooky or Custom colours. Fill it from the dashboard (`/stream-todo-control.html`) or from chat: `!todo add Water crops`, `!todo 1 done`, `!todo 1 undo`, `!todo 1 remove`, `!todo edit 1 text`, `!todo clear done`. `!todo2 ...` always uses list 2 and `!todo list 2` switches the plain `!todo`. Only you can use the chat commands. Finished items stay with a check mark and a line through them. Needs a clean ICB restart; no cloud release.
 - 2026-12-10: Infected Essence now has the animated look too: the essence orb floats and glows with the number on the heart, and the number pops when it counts down. Add ?anim=0 to the layer address to turn the motion off. Needs a clean ICB restart.
 

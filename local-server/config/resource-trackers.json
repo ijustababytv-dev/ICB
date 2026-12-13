@@ -1331,6 +1331,27 @@
             "width": 46.98,
             "height": 25.5
         }
+    },
+    {
+        "id": "spellcrafting",
+        "name": "Spellcrafting",
+        "image": "SPELLCRAFTING_ICON.png",
+        "layout": "icon-over",
+        "tokens": [
+            "itemtype_skill_spellcrafting"
+        ],
+        "direction": "gained",
+        "eventSource": "inventory",
+        "mode": "lifetime",
+        "visible": true,
+        "valueColor": "#ffffff",
+        "valueBox": {
+            "left": 30,
+            "top": 66,
+            "width": 40,
+            "height": 18
+        },
+        "_note_2026_12_13": "2026-12-13: Spellcrafting skill level. Palia writes one line per level-up (SkillLevelReached_Combat; Combat is the internal name of Spellcrafting). The bridge (skill-events.js) turns each into 'Inventory gained: itemtype_skill_spellcrafting x1'. The game's stat is one lower than the level shown on screen, so set the start number on the dashboard to the on-screen level (7 on 2026-12-13) and it counts each level-up from there. Animated icon-over look; valueBox is a percent of the picture."
     }
   ]
 }

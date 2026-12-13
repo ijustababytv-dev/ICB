@@ -142,6 +142,13 @@ window.ICBPageCatalog.push(
                 'palia winterlights winter snowman sandy paws present presents resource inventory counter'
         },
         {
+            'url': '/spellcrafting.html',
+            'label': 'Spellcrafting — Skill Level Tracker',
+            'category': 'overlays',
+            'aliases':
+                'palia spellcrafting spellcraft skill level spell staff echo expedition combat'
+        },
+        {
             'url': '/cerulean-cicada.html',
             'label': 'Cerulean Cicada — Bug Tracker',
             'category': 'overlays',
