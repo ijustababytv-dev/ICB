@@ -77,27 +77,25 @@ test('configured Sushi counts inventory gains once and ignores losses, lockbox a
     assert.equal(card.count, 0);
 });
 
-// Business rule (2026-12-19): the Infected Essence card counts UP for life by every
-// essence collected (a stack of 5 adds 5) toward a goal shown on the card, and ignores
-// losses, lockbox dumps and full-inventory resyncs. It replaced the 2026-11-16 countdown.
-test('Infected Essence adds collected quantity for life toward its goal', () => {
+// Business rule (2026-12-19): the Infected Essence card is a lifetime card again, shown
+// against a goal. A lifetime card with id 'essence' MIRRORS the main live Infected Essence
+// total (LIFETIME_SOURCE), so the card rules never count essence themselves - counting it
+// here as well would double the number. It replaced the 2026-11-16 countdown.
+test('Infected Essence lifetime card mirrors the main total and never counts events itself', () => {
     const definition = definitions.cards.find((card) => card.id === 'essence');
     assert.equal(definition.mode, 'lifetime');
     assert.ok(definition.goalDefault > 0);
     const card = { ...definition, count: 20 };
     const state = { cards: [card] };
-    applyResourceEvent(state, gameFact('Inventory gained: itemtype_echo_essence x5'));
-    assert.equal(card.count, 25);
     for (const line of [
+        'Inventory gained: itemtype_echo_essence x5',
         'Inventory lost: itemtype_echo_essence x5',
         'Lockbox gained: itemtype_echo_essence x40',
         'Primary gained: itemtype_echo_essence x99'
     ]) {
         applyResourceEvent(state, gameFact(line));
-        assert.equal(card.count, 25, line);
+        assert.equal(card.count, 20, line);
     }
-    applyResourceEvent(state, gameFact('Inventory gained: itemtype_echo_essence x50'));
-    assert.equal(card.count, 75);
 });
 
 // Business rule: Chappa's adds every chappa meat looted and only ever counts up.
