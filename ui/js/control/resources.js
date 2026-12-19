@@ -170,7 +170,7 @@ function rtRender() {
         <button data-rt="${phEsc(c.id)}" data-d="1">+</button>
         <button class="secondary" data-rtreset="${phEsc(c.id)}" data-rtresetname="${phEsc(
                     c.name
-                )}">Reset</button></div>`
+                )}">Reset</button></div>${rtGoalMarkup(c)}`
               : c.mode === 'countdown'
               ? `<div class="correct">
         <input id="startInput-${phEsc(

@@ -32,18 +32,19 @@
       ],
       "direction": "gained",
       "eventSource": "inventory",
-      "mode": "countdown",
-      "startAt": 100,
+      "mode": "lifetime",
+      "goalDefault": 1000,
       "visible": true,
+      "_note_2026_12_19": "2026-12-19: Baby wanted a GOAL on the essence card (collected / goal, e.g. 237 / 1,000) that she can change on the dashboard. Switched from a countdown to a count-up lifetime card (cloud release needed for the mode change): the number is what she has collected, the goal is a display setting kept on her PC (data/card-goals.json, starts at goalDefault 1000) and changed on the Tracker Command Center. After the release press Set collected on the card to put in what she has so far.",
       "_note_2026_11_16": "Changed 2026-11-16. Baby: set an amount and have the Infected Essence card count DOWN as she collects essence until it hits 0. Was a lifetime card mirroring the live Infected Essence total; now a countdown: direction gained + eventSource inventory + mode countdown, raw quantity (no countEvents) so every essence collected takes that many off (stack of 5 = -5), floors at 0. Set the amount on the dashboard with 'Set & restock now' (batch size). startAt 100 is only a placeholder until she sets her own. The separate live Infected Essence total (reconciliation panel) is NOT touched - only this card changed. Countdown cards restock to their batch size on a collector restart (house behaviour).",
       "valueColor": "#ffffff",
       "_note_2026_12_10": "2026-12-10: animated icon-over look (same ESSENCE_ICON.png): floats/glows, number sits on the heart (valueBox = % of the picture), pops and hops when the count changes; ?anim=0 turns motion off. Still a countdown.",
       "_note_2026_12_09": "2026-12-09: switched to the simple icon-under look (ESSENCE_ICON.png, white number). Old framed art ESSENCE.png kept on disk; to go back set image ESSENCE.png, remove the layout field, valueColor #4a1466.",
       "_note_2026_11_16_art": "Art replaced 2026-11-16 with the new 'Infected Essence GOAL' card (same ESSENCE.png file name, 1774x887). Panel moved, so valueBox re-measured: cream panel detected by colour (core 494-1263 x 448-731 px), then centred by hand on the visible panel (centre x 891.7px, y 589px of 1774x887) and checked with an overlay. valueColor dark purple because the panel is cream. Counting unchanged (countdown, see _note_2026_11_16).",
       "valueBox": {
-        "left": 33,
+        "left": 30,
         "top": 53,
-        "width": 40,
+        "width": 46,
         "height": 24
       }
     },
@@ -1352,6 +1353,28 @@
             "height": 18
         },
         "_note_2026_12_13": "2026-12-13: Spellcrafting skill level. Palia writes one line per level-up (SkillLevelReached_Combat; Combat is the internal name of Spellcrafting). The bridge (skill-events.js) turns each into 'Inventory gained: itemtype_skill_spellcrafting x1'. The game's stat is one lower than the level shown on screen, so set the start number on the dashboard to the on-screen level (7 on 2026-12-13) and it counts each level-up from there. Animated icon-over look; valueBox is a percent of the picture."
+    },
+    {
+        "id": "plant-fiber",
+        "name": "Plant Fiber",
+        "image": "PLANT_FIBER_ICON.png",
+        "layout": "icon-over",
+        "tokens": [
+            "itemtype_material_plantfiber"
+        ],
+        "direction": "gained",
+        "eventSource": "inventory",
+        "mode": "lifetime",
+        "goalDefault": 1000,
+        "visible": true,
+        "valueColor": "#ffffff",
+        "valueBox": {
+            "left": 26,
+            "top": 40,
+            "width": 38,
+            "height": 24
+        },
+        "_note_2026_12_19": "2026-12-19: Plant Fiber tracker with a goal. Baby gave ItemType_Material_PlantFiber (seen in her game log as DA_ItemType_Material_PlantFiber, so the token is itemtype_material_plantfiber). Gathering default: count up, lifetime, Inventory gained only. Animated icon-over look: the number sits in the hollow of the fibre ring and reads collected / goal (goalDefault 1000, she changes the goal on the Tracker Command Center). Art PLANT_FIBER_ICON.png (cleaned transparent edges)."
     }
   ]
 }

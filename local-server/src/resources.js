@@ -4,6 +4,7 @@ const config = require('./config');
 const feed = require('./cloud/state-feed');
 const { serveArt } = require('./assets/public-files');
 const definitions = require('../config/resource-trackers.json');
+const cardGoals = require('./card-goals');
 const RESOURCE_ART_DIR = path.join(config.APP_DIR, 'assets/resources');
 
 /**
@@ -21,6 +22,8 @@ function withLocalLook(card) {
     }
     if (definition.valueColor !== undefined) look.valueColor = definition.valueColor;
     if (definition.layout !== undefined) look.layout = definition.layout;
+    if (definition.goalDefault !== undefined)
+        look.goal = cardGoals.goalFor(card.id, definition.goalDefault);
     if (Array.isArray(card.slots) && Array.isArray(definition.slots)) {
         look.slots = card.slots.map((slot) => {
             const box = definition.slots.find((item) => item.id === slot.id)?.valueBox;
@@ -54,6 +57,10 @@ function findResourceCard(id) {
     return definition
         ? {
               ...definition,
+              goal:
+                  definition.goalDefault === undefined
+                      ? undefined
+                      : cardGoals.goalFor(id, definition.goalDefault),
               count: null,
               slots: definition.slots?.map((slot) => ({ ...slot, count: null }))
           }
@@ -65,4 +72,9 @@ function serveResourceArt(res, pathname) {
     return serveArt(res, pathname, '/resource-art/', 'resources');
 }
 
-module.exports = { RESOURCE_ART_DIR, resourceTrackersView, findResourceCard, serveResourceArt };
+module.exports = {
+    RESOURCE_ART_DIR,
+    resourceTrackersView,
+    findResourceCard,
+    serveResourceArt
+};

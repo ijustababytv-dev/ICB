@@ -142,6 +142,13 @@ window.ICBPageCatalog.push(
                 'palia winterlights winter snowman sandy paws present presents resource inventory counter'
         },
         {
+            'url': '/plant-fiber.html',
+            'label': 'Plant Fiber — Resource Tracker',
+            'category': 'overlays',
+            'aliases':
+                'palia plant fiber fibre material gathering goal resource inventory counter'
+        },
+        {
             'url': '/spellcrafting.html',
             'label': 'Spellcrafting — Skill Level Tracker',
             'category': 'overlays',

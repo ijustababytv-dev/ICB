@@ -15,6 +15,8 @@ function renderIconOverCardPage(card, query) {
     const box = card.valueBox || { left: 25, top: 55, width: 50, height: 25 };
     const custom = /^#[0-9a-f]{3,8}$/i.test(card.valueColor || '');
     const color = custom ? card.valueColor : '#ffffff';
+    const hasGoal = card.goal !== undefined && card.goal !== null;
+    const goalHtml = hasGoal ? ` / ${Number(card.goal).toLocaleString('en-US')}` : '';
     const float = animated ? 'animation:float 3.6s ease-in-out infinite;' : '';
     const glow = animated ? 'animation:glow 2.4s ease-in-out infinite;' : '';
     return `<!doctype html>
@@ -36,6 +38,8 @@ function renderIconOverCardPage(card, query) {
   #num{display:inline-block;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:bold;
      color:${color};line-height:1.05;
      text-shadow:0 3px 0 rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.85),0 0 24px rgba(160,80,255,.7)}
+  #goal{font-size:.55em;opacity:.92}
+  #num.reached{color:#ffd54a}
   #num.pop{animation:pop .5s ease-out}
   @keyframes float{0%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3.5%) rotate(1.5deg)}100%{transform:translateY(0) rotate(-1.5deg)}}
   @keyframes glow{0%{filter:drop-shadow(0 0 4px rgba(190,120,255,.35))}50%{filter:drop-shadow(0 0 16px rgba(220,160,255,.9))}100%{filter:drop-shadow(0 0 4px rgba(190,120,255,.35))}}
@@ -51,7 +55,7 @@ function renderIconOverCardPage(card, query) {
     )}">
     <div id="box"><div id="inner"><span id="num">${
         card.count == null ? '?' : card.count
-    }</span></div></div>
+    }${goalHtml}</span></div></div>
   </div>
 </div>
 <script>
@@ -62,6 +66,8 @@ function renderIconOverCardPage(card, query) {
   var num = document.getElementById('num');
   var stage = document.getElementById('stage');
   var last = null;
+  var goal = ${hasGoal ? Number(card.goal) : 'null'};
+  var count = null;
   function group(v){
     var s = String(v), out = '', c = 0;
     for (var i = s.length - 1; i >= 0; i--) {
@@ -69,6 +75,26 @@ function renderIconOverCardPage(card, query) {
       if (c % 3 === 0 && i > 0) { out = ',' + out; }
     }
     return out;
+  }
+  function paint(){
+    var cur = count == null ? '?' : group(count);
+    num.innerHTML = '<span id="cur">' + cur + '</span>' +
+      (goal == null ? '' : '<span id="goal"> / ' + group(goal) + '</span>');
+    num.className = num.className.replace(/\\s*reached/, '');
+    if (goal != null && count != null && count >= goal) { num.className += ' reached'; }
+    size();
+  }
+  function pollGoal(){
+    var g = new XMLHttpRequest();
+    g.open('GET', '/api/card-goals?_=' + new Date().getTime(), true);
+    g.onreadystatechange = function(){
+      if (g.readyState !== 4 || g.status !== 200) { return; }
+      try {
+        var v = JSON.parse(g.responseText).goals[${JSON.stringify(card.id)}];
+        if (typeof v === 'number' && v !== goal) { goal = v; paint(); }
+      } catch (e) { }
+    };
+    g.send();
   }
   function size(){
     var h = box.offsetHeight;
@@ -97,8 +123,8 @@ function renderIconOverCardPage(card, query) {
         for (var i = 0; i < list.length; i++) {
           if (list[i].id === ${JSON.stringify(card.id)}) {
             var c = list[i].count;
-            num.innerHTML = (c == null ? '?' : group(c));
-            size();
+            count = c;
+            paint();
             if (animated && last !== null && c !== last) {
               restart(num, 'pop');
               restart(stage, 'hop');
@@ -114,6 +140,7 @@ function renderIconOverCardPage(card, query) {
   window.onload = size;
   size(); poll();
   setInterval(poll, 2000);
+  if (goal != null) { pollGoal(); setInterval(pollGoal, 2000); }
 })();
 </script>
 </body></html>`;
