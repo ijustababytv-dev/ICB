@@ -17,6 +17,7 @@ function renderIconOverCardPage(card, query) {
     const color = custom ? card.valueColor : '#ffffff';
     const hasGoal = card.goal !== undefined && card.goal !== null;
     const goalHtml = hasGoal ? ` / ${Number(card.goal).toLocaleString('en-US')}` : '';
+    const textScale = Number(card.textScale) > 0 ? Number(card.textScale) : 100;
     const float = animated ? 'animation:float 3.6s ease-in-out infinite;' : '';
     const glow = animated ? 'animation:glow 2.4s ease-in-out infinite;' : '';
     return `<!doctype html>
@@ -38,6 +39,7 @@ function renderIconOverCardPage(card, query) {
   #num{display:inline-block;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:bold;
      color:${color};line-height:1.05;
      text-shadow:0 3px 0 rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.85),0 0 24px rgba(160,80,255,.7)}
+  #zoom{display:inline-block;transform-origin:50% 50%;transform:scale(${textScale / 100})}
   #goal{font-size:.55em;opacity:.92}
   #num.reached{color:#ffd54a}
   #num.pop{animation:pop .5s ease-out}
@@ -53,9 +55,9 @@ function renderIconOverCardPage(card, query) {
     <img src="/resource-art/${encodeURIComponent(card.image)}" alt="${mDomainHtml.escapeHtml(
         card.name
     )}">
-    <div id="box"><div id="inner"><span id="num">${
+    <div id="box"><div id="inner"><span id="zoom"><span id="num">${
         card.count == null ? '?' : card.count
-    }${goalHtml}</span></div></div>
+    }${goalHtml}</span></span></div></div>
   </div>
 </div>
 <script>
@@ -68,6 +70,8 @@ function renderIconOverCardPage(card, query) {
   var last = null;
   var goal = ${hasGoal ? Number(card.goal) : 'null'};
   var count = null;
+  var zoom = document.getElementById('zoom');
+  var textScale = ${textScale};
   function group(v){
     var s = String(v), out = '', c = 0;
     for (var i = s.length - 1; i >= 0; i--) {
@@ -95,6 +99,21 @@ function renderIconOverCardPage(card, query) {
       } catch (e) { }
     };
     g.send();
+  }
+  function pollText(){
+    var t = new XMLHttpRequest();
+    t.open('GET', '/api/card-text?_=' + new Date().getTime(), true);
+    t.onreadystatechange = function(){
+      if (t.readyState !== 4 || t.status !== 200) { return; }
+      try {
+        var v = JSON.parse(t.responseText).scales[${JSON.stringify(card.id)}];
+        if (typeof v === 'number' && v !== textScale) {
+          textScale = v;
+          zoom.style.transform = 'scale(' + (v / 100) + ')';
+        }
+      } catch (e) { }
+    };
+    t.send();
   }
   function size(){
     var h = box.offsetHeight;
@@ -140,6 +159,7 @@ function renderIconOverCardPage(card, query) {
   window.onload = size;
   size(); poll();
   setInterval(poll, 2000);
+  pollText(); setInterval(pollText, 2000);
   if (goal != null) { pollGoal(); setInterval(pollGoal, 2000); }
 })();
 </script>

@@ -5,6 +5,7 @@ const feed = require('./cloud/state-feed');
 const { serveArt } = require('./assets/public-files');
 const definitions = require('../config/resource-trackers.json');
 const cardGoals = require('./card-goals');
+const cardText = require('./card-text');
 const RESOURCE_ART_DIR = path.join(config.APP_DIR, 'assets/resources');
 
 /**
@@ -24,6 +25,8 @@ function withLocalLook(card) {
     if (definition.layout !== undefined) look.layout = definition.layout;
     if (definition.goalDefault !== undefined)
         look.goal = cardGoals.goalFor(card.id, definition.goalDefault);
+    if (definition.layout === 'icon-over')
+        look.textScale = cardText.scaleFor(card.id, definition.textScaleDefault);
     if (Array.isArray(card.slots) && Array.isArray(definition.slots)) {
         look.slots = card.slots.map((slot) => {
             const box = definition.slots.find((item) => item.id === slot.id)?.valueBox;
@@ -61,6 +64,10 @@ function findResourceCard(id) {
                   definition.goalDefault === undefined
                       ? undefined
                       : cardGoals.goalFor(id, definition.goalDefault),
+              textScale:
+                  definition.layout === 'icon-over'
+                      ? cardText.scaleFor(id, definition.textScaleDefault)
+                      : undefined,
               count: null,
               slots: definition.slots?.map((slot) => ({ ...slot, count: null }))
           }

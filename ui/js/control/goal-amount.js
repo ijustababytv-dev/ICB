@@ -16,16 +16,24 @@ function rtGoalMarkup(c) {
     const goal = RTGOALS[c.id];
     if (goal === undefined) return '';
     const id = phEsc(c.id);
+    const counting = c.mode === 'lifetime'; // a countdown card holds "left", not "collected"
     const reached = (c.count || 0) >= goal;
+    const status = !counting
+        ? 'shows on stream after the next cloud release'
+        : reached
+        ? '— reached!'
+        : `· ${Math.max(0, goal - (c.count || 0)).toLocaleString()} to go`;
     return `<div class="correct">
-        <span class="muted">Goal ${goal.toLocaleString()}${
-        reached ? ' — reached!' : ` · ${Math.max(0, goal - (c.count || 0)).toLocaleString()} to go`
-    }</span>
+        <span class="muted">Goal ${goal.toLocaleString()} ${status}</span>
         <input id="goalInput-${id}" type="number" min="1" step="1" placeholder="new goal (e.g. 2000)">
-        <button data-rtgoal="${id}">Set goal</button></div>
+        <button data-rtgoal="${id}">Set goal</button></div>${
+        counting
+            ? `
       <div class="correct">
         <input id="manualInput-${id}" type="number" min="0" step="1" placeholder="collected so far (e.g. 350)">
-        <button class="secondary" data-rtmanual="${id}" data-mode="set">Set collected</button></div>`;
+        <button class="secondary" data-rtmanual="${id}" data-mode="set">Set collected</button></div>`
+            : ''
+    }`;
 }
 
 /** Save the typed goal, then redraw the cards. */

@@ -54,6 +54,8 @@ async function handleApi(req, res, url) {
         return require('../routes/activity').handleActivityApi(req, res, url);
     if (path === '/api/sprites/import-local' && req.method === 'POST')
         return require('../inputs/sprite-import').handleSpriteImport(req, res);
+    if (path === '/api/card-text' || path.startsWith('/api/card-text/'))
+        return require('../routes/card-text').handleCardTextApi(req, res, path, req.method);
     if (path === '/api/card-goals' || path.startsWith('/api/card-goals/'))
         return require('../routes/card-goals').handleCardGoalsApi(req, res, path, req.method);
     if (path === '/api/stream-todo')
