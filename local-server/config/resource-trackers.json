@@ -7,8 +7,11 @@
       "id": "amber-echo",
       "name": "Amber Echo",
       "image": "AMBER_ECHO_ICON.png",
-      "layout": "icon-under",
+      "layout": "icon-over",
       "valueColor": "#ffffff",
+      "goalDefault": 1000,
+      "textScaleDefault": 150,
+      "_note_2026_12_20": "2026-12-20: Baby wanted the Amber Echo count and goal ON the icon like Plant Fiber and Infected Essence. Switched to the animated icon-over look with a collected / goal readout (goal starts at 1,000, change it on the Tracker Command Center; text size starts at 150%, also changeable there). Counting is unchanged. valueBox re-placed on the amber body.",
       "_note_2026_12_09": "2026-12-09: icon-under look (AMBER_ECHO_ICON.png). Old framed art AMBER_ECHO.png kept; to go back set image AMBER_ECHO.png and remove layout/valueColor.",
       "tokens": [
         "itemtype_currency_echo_amber"
@@ -16,10 +19,10 @@
       "mode": "lifetime",
       "visible": true,
       "valueBox": {
-        "left": 34,
-        "top": 44.86,
-        "width": 53.4,
-        "height": 31.78
+        "left": 27,
+        "top": 55,
+        "width": 46,
+        "height": 24
       }
     },
     {
