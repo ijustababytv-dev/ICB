@@ -43,6 +43,7 @@ function renderIconOverCardPage(card, query) {
   #zoom{display:inline-block;transform-origin:50% 50%;transform:scale(${textScale / 100})}
   #goal{font-size:.55em;opacity:.92}
   #num.reached{color:#ffd54a}
+  body.custom-color #num.reached{color:inherit}
   #num.pop{animation:pop .5s ease-out}
   @keyframes float{0%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3.5%) rotate(1.5deg)}100%{transform:translateY(0) rotate(-1.5deg)}}
   @keyframes glow{0%{filter:drop-shadow(0 0 4px rgba(190,120,255,.35))}50%{filter:drop-shadow(0 0 16px rgba(220,160,255,.9))}100%{filter:drop-shadow(0 0 4px rgba(190,120,255,.35))}}

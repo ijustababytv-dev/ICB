@@ -31,3 +31,17 @@
   @-webkit-keyframes ring { to { -webkit-transform: scale(1.04); } } @keyframes ring { to { transform: scale(1.04); box-shadow: 0 0 1.2em rgba(252,211,77,.5); } }
   .bell { display: inline-block; -webkit-animation: bell .5s ease-in-out infinite alternate; animation: bell .5s ease-in-out infinite alternate; }
   @-webkit-keyframes bell { from { -webkit-transform: rotate(-18deg); } to { -webkit-transform: rotate(18deg); } } @keyframes bell { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+  /* Big full-screen pop-up (an alarm set to "big pop-up") */
+  #big { display: none; position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  #bigBox { position: absolute; left: 50%; top: 42%; width: 62%; max-width: 1100px; padding: 3.2vh 3vw; text-align: center; color: #fff; border: .5vh solid rgba(252,211,77,.85); border-radius: 4vh;
+    background: linear-gradient(160deg, rgba(30,27,75,.94), rgba(15,12,40,.96)); box-shadow: 0 2vh 6vh rgba(0,0,0,.65), 0 0 6vh rgba(252,211,77,.35);
+    -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+    -webkit-animation: bigpulse 1.1s ease-in-out infinite alternate; animation: bigpulse 1.1s ease-in-out infinite alternate; }
+  #bigI { font-size: 14vh; line-height: 1.1; }
+  #bigT { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 8vh; line-height: 1.1; color: #fde68a; text-shadow: 0 0 2vh rgba(252,211,77,.6); word-wrap: break-word; }
+  #bigS { margin-top: 1.2vh; font-size: 3vh; opacity: .8; }
+  @-webkit-keyframes bigpulse { to { -webkit-transform: translate(-50%, -50%) scale(1.04); } } @keyframes bigpulse { to { transform: translate(-50%, -50%) scale(1.04); } }
+  /* Alarm list: the alarms that are set and still waiting to ring */
+  #list { display: none; margin-top: .5em; }
+  #list .li { display: block; margin-top: .25em; font-size: .7em; padding: .3em .6em; border-radius: .7em; background: rgba(255,255,255,.07); border: .07em solid rgba(255,255,255,.12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #list .li b { color: #fcd34d; } #list .li .lt { opacity: .7; }

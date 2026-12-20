@@ -83,7 +83,6 @@ function showVal(k, v) {
         el.onchange = function () {
             post({ set: o1(k, el.checked) });
         };
-
     else if (el.type === 'range')
         el.oninput = function () {
             showVal(k, el.value);
@@ -92,7 +91,6 @@ function showVal(k, v) {
                 post({ set: o1(k, Number(el.value)) });
             }, 200);
         };
-
     else
         el.oninput = function () {
             clearTimeout(timers[k]);
@@ -107,7 +105,6 @@ function showVal(k, v) {
         el.onchange = function () {
             post({ set: { look: o1(k, el.checked) } });
         };
-
     else if (el.type === 'range')
         el.oninput = function () {
             showVal(k, el.value);
@@ -116,7 +113,6 @@ function showVal(k, v) {
                 post({ set: { look: o1(k, Number(el.value)) } });
             }, 200);
         };
-
     else
         el.onchange = function () {
             post({ set: { look: o1(k, el.value) } });
@@ -145,11 +141,13 @@ function drawAlarms() {
         A.map(function (a, i) {
             var s = split(a.time);
             return (
-                '<div class="al"><label class="sw" title="On/off"><input type="checkbox"' +
+                '<div class="alrow"><div class="al"><label class="sw" title="On/off"><input type="checkbox"' +
                 (a.on ? ' checked' : '') +
                 ' onchange="A[' +
                 i +
-                '].on=this.checked;mark()"><span></span></label>' +
+                '].on=this.checked;touch(' +
+                i +
+                ')"><span></span></label>' +
                 '<select onchange="setT(' +
                 i +
                 ',this.value,null,null)">' +
@@ -171,20 +169,24 @@ function drawAlarms() {
                 esc(a.icon) +
                 '" style="width:48px" oninput="A[' +
                 i +
-                '].icon=this.value;mark()">' +
+                '].icon=this.value;touch(' +
+                i +
+                ')">' +
                 '<input type="text" value="' +
                 esc(a.label) +
                 '" placeholder="Message" style="flex:1;min-width:140px" oninput="A[' +
                 i +
-                '].label=this.value;mark()">' +
-                '<span class="note">' +
-                (a.once ? 'once' : 'daily') +
-                '</span><span class="in" data-i="' +
+                '].label=this.value;touch(' +
+                i +
+                ')">' +
+                '<span class="in" data-i="' +
                 i +
                 '"></span>' +
                 '<button class="btn-sm btn-danger" onclick="A.splice(' +
                 i +
-                ',1);drawAlarms();mark()">✕</button></div>'
+                ',1);drawAlarms();mark()">✕</button></div>' +
+                alarmOptions(a, i) +
+                '</div>'
             );
         }).join('') || '<div class="note">No alarms yet.</div>';
 }
@@ -192,7 +194,7 @@ function drawAlarms() {
 function setT(i, h12, m, pm) {
     var s = split(A[i].time);
     A[i].time = join(h12 || s.h12, m || s.m, pm === null ? s.pm : pm);
-    mark();
+    touch(i);
 }
 
 function mark() {
@@ -207,18 +209,82 @@ function addAlarm(t, label, icon) {
         label: label || '',
         icon: icon || '⏰',
         on: true,
-        once: false
+        once: false,
+        repeat: 'daily',
+        every: 2,
+        weekdays: [],
+        color: '',
+        sound: '',
+        popup: 'banner',
+        sticky: false,
+        listed: true,
+        bannerSec: 0
     });
     drawAlarms();
     mark();
 }
 
 function saveAlarms() {
-    api('/api/paliaclock', { alarms: A }).then(function () {
-        dirty = false;
-        $('aNote').textContent = 'Saved ✓';
-        load();
-    });
+    api('/api/paliaclock', { alarms: A, set: { tz: myTz() } })
+        .then(function (r) {
+            if (!r || r.ok === false) {
+                $('aNote').textContent =
+                    'Could not save: ' + ((r && (r.error || r.code)) || 'unknown error');
+                return;
+            }
+            dirty = false;
+            $('aNote').textContent = 'Saved ✓';
+            load();
+        })
+        .catch(function () {
+            $('aNote').textContent = 'Could not save - is ICB running?';
+        });
+}
+
+function myTz() {
+    try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function snooze(min, id) {
+    post({ snooze: { minutes: min, id: id } });
+}
+
+function dismissRing(id) {
+    post({ dismiss: id ? { id: id } : true });
+}
+
+// every alarm on stream right now (the ones that stay until dismissed, plus the one that just rang)
+function showRinging(d) {
+    var items = (d.held || []).slice();
+    if (d.ringing) items.push(d.ringing);
+    $('ringCard').style.display = items.length ? '' : 'none';
+    $('ringTxt').innerHTML = items
+        .map(function (r) {
+            return (
+                '<div class="rr"><span class="rl">' +
+                esc((r.icon || '🔔') + ' ' + (r.label || 'Alarm')) +
+                (r.sticky ? ' <small>(stays until dismissed)</small>' : '') +
+                '</span><button class="btn-sm" onclick="snooze(5,' +
+                r.id +
+                ')">Snooze 5 min</button><button class="btn-sm" onclick="snooze(10,' +
+                r.id +
+                ')">Snooze 10 min</button><button class="btn-sm btn-accent" onclick="dismissRing(' +
+                r.id +
+                ')">Dismiss</button></div>'
+            );
+        })
+        .join('');
+}
+
+// the Ringing now card needs to show up quickly, so it has its own faster check
+function pollRinging() {
+    api('/api/paliaclock')
+        .then(showRinging)
+        .catch(function () {});
 }
 
 function quick() {
@@ -245,10 +311,12 @@ function tickNow() {
     [].forEach.call(document.querySelectorAll('.in'), function (el) {
         var a = A[Number(el.getAttribute('data-i'))];
         if (!a) return;
-        var p = a.time.split(':'),
-            dh = (Number(p[0]) + Number(p[1]) / 60 - ph + 24) % 24,
-            secs = Math.ceil(dh * 150),
-            at = new Date(now + secs * 1000);
+        if (!a.nextAt) {
+            el.textContent = dirty ? 'save to see the next ring' : 'no more rings';
+            return;
+        }
+        var secs = Math.max(0, Math.ceil((a.nextAt - now) / 1000)),
+            at = new Date(a.nextAt);
         el.textContent =
             'next in ' +
             Math.floor(secs / 60) +
@@ -287,6 +355,8 @@ function load() {
                 }
             });
             filled = true;
+            showRinging(d);
+            if (d.look && d.look.tz !== myTz() && myTz()) post({ set: { tz: myTz() } });
             if (!dirty) {
                 A = JSON.parse(JSON.stringify(d.alarms));
                 drawAlarms();
@@ -300,3 +370,4 @@ function load() {
 
 load();
 setInterval(load, 4000);
+setInterval(pollRinging, 1500);

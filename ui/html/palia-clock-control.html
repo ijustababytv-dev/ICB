@@ -26,6 +26,12 @@
 
 <div class="cols">
 <div>
+  <div class="card ringing" id="ringCard" style="display:none">
+    <h2>🔔 Ringing now</h2>
+    <div id="ringTxt"></div>
+    <div class="row"><button class="btn-accent" onclick="dismissRing()">Dismiss all</button></div>
+    <div class="note">Alarms set to stay on stream stay up until you dismiss them. Snooze rings it again in real minutes.</div>
+  </div>
   <div class="card">
     <div class="note">Right now in Palia</div>
     <div class="clock" id="now">--:--</div>
@@ -34,7 +40,7 @@
   </div>
 
   <div class="card">
-    <h2>Alarms <span class="note">(Palia time — they ring every Palia day unless "once")</span></h2>
+    <h2>Alarms <span class="note">(Palia time — as many as you like; each has its own repeat, colour, sound and look)</span></h2>
     <div id="alarms"></div>
     <div class="row"><button onclick="addAlarm()">+ Add alarm</button>
       <span class="chips">
@@ -76,7 +82,9 @@
       <div><label class="sw"><input type="checkbox" data-l="showReal"><span></span></label> Real time line</div>
       <div><label class="sw"><input type="checkbox" data-l="showDayBar"><span></span></label> Day bar</div>
       <div><label class="sw"><input type="checkbox" data-l="showNext"><span></span></label> Next alarm</div>
+      <div><label class="sw"><input type="checkbox" data-l="showAlarms"><span></span></label> Alarm list</div>
     </div>
+    <div class="row"><label>Alarms in the list</label><input type="range" min="1" max="10" step="1" data-l="alarmCount"><span class="val" data-v="alarmCount" data-u=""></span></div>
     <div class="row"><label>Alarm shows for</label><input type="range" min="2" max="60" data-s="bannerSec"><span class="val" data-v="bannerSec" data-u="s"></span></div>
     <div class="row"><label>Chime sound</label><label class="sw"><input type="checkbox" data-s="sound"><span></span></label>
       <input type="range" min="0" max="100" data-s="volume"><span class="val" data-v="volume" data-u="%"></span></div>
@@ -89,6 +97,7 @@
 <script src="/js/client/navigation/shell.js"></script>
 <script src="/js/client/navigation/recent.js"></script>
 <script src="/js/client/navigation/directory-view.js"></script>
+<script src="/js/client/palia-clock-alarm-options.js"></script>
 <script src="/js/client/palia-clock-control.js"></script>
 </div></div>
 </body>

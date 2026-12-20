@@ -34,8 +34,13 @@ function colorPollScript(cardId, glows) {
     q.onreadystatechange = function(){
       if (q.readyState !== 4 || q.status !== 200) { return; }
       try {
-        var v = JSON.parse(q.responseText).colors[cardId];
-        if (typeof v === 'string' && v !== shown) { shown = v; apply(v); }
+        var d = JSON.parse(q.responseText);
+        var v = d.colors[cardId];
+        if (typeof v === 'string' && v !== shown) {
+          shown = v; apply(v);
+          // her own pick beats the gold "goal reached" colour
+          document.body.className = v !== d.defaults[cardId] ? 'custom-color' : '';
+        }
       } catch (e) { }
     };
     q.send();

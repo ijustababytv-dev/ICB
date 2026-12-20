@@ -4,6 +4,9 @@
         last = null,
         prevH = null,
         ringUntil = 0,
+        ringBig = false,
+        heldId = 0,
+        heldCount = 0,
         started = false;
     function $(x) {
         return document.getElementById(x);
@@ -50,36 +53,136 @@
 
     window.onresize = fit;
     var actx = null;
-    function chime() {
-        if (!D || !D.sound) return;
+    // Each sound is a list of [frequency, start seconds, length seconds] notes plus a wave shape.
+    var SOUNDS = {
+        chime: {
+            type: 'sine',
+            notes: [
+                [784, 0, 0.9],
+                [988, 0.16, 0.9],
+                [1175, 0.32, 0.9],
+                [1568, 0.48, 0.9]
+            ]
+        },
+        bell: {
+            type: 'triangle',
+            notes: [
+                [880, 0, 1.6],
+                [1318, 0, 1.6],
+                [880, 0.7, 1.6],
+                [1318, 0.7, 1.6]
+            ]
+        },
+        beep: {
+            type: 'square',
+            notes: [
+                [880, 0, 0.15],
+                [880, 0.25, 0.15],
+                [880, 0.5, 0.15]
+            ]
+        }
+    };
+    function chime(which) {
+        // the "Chime sound" switch on the dashboard is the master mute for every alarm
+        if (!D || !D.sound || which === 'none') return;
+        var set = SOUNDS[which] || SOUNDS.chime;
         try {
             actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-            var notes = [784, 988, 1175, 1568],
-                v = ((D.volume || 60) / 100) * 0.25;
-            for (var i = 0; i < notes.length; i++)
-                (function (f, t) {
+            var v = ((D.volume || 60) / 100) * (which === 'beep' ? 0.12 : 0.25);
+            for (var i = 0; i < set.notes.length; i++)
+                (function (n) {
                     var o = actx.createOscillator(),
-                        g = actx.createGain();
-                    o.type = 'sine';
-                    o.frequency.value = f;
+                        g = actx.createGain(),
+                        t = n[1],
+                        end = t + n[2];
+                    o.type = set.type;
+                    o.frequency.value = n[0];
                     g.gain.setValueAtTime(0, actx.currentTime + t);
                     g.gain.linearRampToValueAtTime(v, actx.currentTime + t + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + t + 0.9);
+                    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + end);
                     o.connect(g);
                     g.connect(actx.destination);
                     o.start(actx.currentTime + t);
-                    o.stop(actx.currentTime + t + 1);
-                })(notes[i], i * 0.16);
+                    o.stop(actx.currentTime + end + 0.05);
+                })(set.notes[i]);
         } catch (e) {}
     }
 
-    function ring(icon, label, time) {
+    function ring(ev, silent) {
+        // a "stays on" alarm keeps the screen; a normal alarm that rings meanwhile only makes its sound
+        if (!ev.sticky && heldCount > 0) {
+            if (!silent) chime(ev.sound);
+            return;
+        }
+        var color = ev.color || '';
         $('ringT').innerHTML =
-            '<span class="bell">' + (icon || '🔔') + '</span> ' + (time ? time + ' — ' : '');
-        $('ringT').appendChild(document.createTextNode(label || ''));
+            '<span class="bell">' +
+            (ev.icon || '🔔') +
+            '</span> ' +
+            (ev.time ? ev.time + ' — ' : '');
+        $('ringT').appendChild(document.createTextNode(ev.label || ''));
         $('ringS').textContent = 'Palia time alarm';
-        ringUntil = Date.now() + (D.bannerSec || 8) * 1000;
-        chime();
+        if (ev.sticky) heldId = ev.id;
+        $('ringT').style.color = color;
+        $('ring').style.borderColor = color;
+        $('ring').style.background = color ? 'rgba(0,0,0,.35)' : '';
+        $('bigI').textContent = ev.icon || '🔔';
+        $('bigT').textContent = ev.label || '';
+        $('bigS').textContent = ev.time ? 'Palia time ' + ev.time : 'Palia time alarm';
+        $('bigT').style.color = color;
+        $('bigBox').style.borderColor = color;
+        ringBig = ev.popup === 'big';
+        ringUntil = Date.now() + (ev.bannerSec || D.bannerSec || 8) * 1000;
+        if (!silent) chime(ev.sound);
+    }
+
+    // alarms set to "stay on stream until I turn it off": shown for as long as the server holds them
+    function syncHeld(held) {
+        var top = held.length ? held[held.length - 1] : null;
+        heldCount = held.length;
+        if (!top) {
+            if (heldId) {
+                heldId = 0;
+                ringUntil = 0;
+            }
+            return;
+        }
+        if (heldId !== top.id) ring(top, true);
+        heldId = top.id;
+        var more = held.length > 1 ? ' · +' + (held.length - 1) + ' more' : '';
+        $('ringS').textContent = 'Palia time alarm' + more;
+        $('bigS').textContent = (top.time ? 'Palia time ' + top.time : 'Palia time alarm') + more;
+    }
+
+    function untilText(ms) {
+        var s = Math.max(0, Math.ceil(ms / 1000));
+        if (s >= 86400) return Math.floor(s / 86400) + 'd ' + Math.floor((s % 86400) / 3600) + 'h';
+        if (s >= 3600) return Math.floor(s / 3600) + 'h ' + two(Math.floor((s % 3600) / 60)) + 'm';
+        return Math.floor(s / 60) + ':' + two(s % 60);
+    }
+
+    function drawList(rows, now, t24) {
+        var box = $('list');
+        box.style.display = rows.length ? 'block' : 'none';
+        while (box.children.length > rows.length) box.removeChild(box.lastChild);
+        while (box.children.length < rows.length) {
+            var el = document.createElement('span');
+            el.className = 'li';
+            el.innerHTML =
+                '<span class="ic"></span> <span class="tx"></span> <span class="lt"></span>';
+            box.appendChild(el);
+        }
+        for (var i = 0; i < rows.length; i++) {
+            var tp = rows[i].time.split(':'),
+                li = box.children[i];
+            li.children[0].textContent = rows[i].icon || '⏰';
+            li.children[1].textContent = rows[i].label || 'Alarm';
+            li.children[2].textContent =
+                '· ' +
+                fmt(Number(tp[0]), Number(tp[1]), t24) +
+                ' · in ' +
+                untilText(rows[i].nextAt - now);
+        }
     }
 
     function tick() {
@@ -114,20 +217,31 @@
         $('pin').style.left = (ph / 24) * 100 + '%';
         $('bar').style.display = $('pin').style.display = L.showDayBar ? '' : 'none';
         document.querySelector('.ticks').style.display = L.showDayBar ? '' : 'none';
-        // next alarm
+        // next alarm: the server works out when each one rings next (repeat rules, weekdays)
         var best = null,
-            bestDh = 99;
+            bestAt = 0;
         for (var i = 0; i < D.alarms.length; i++) {
             var a = D.alarms[i];
-            if (!a.on) continue;
-            var dh = (tval(a.time) - ph + 24) % 24;
-            if (dh < bestDh) {
-                bestDh = dh;
+            if (!a.on || !a.nextAt) continue;
+            if (!best || a.nextAt < bestAt) {
+                bestAt = a.nextAt;
                 best = a;
             }
         }
-        if (best && L.showNext) {
-            var secs = Math.ceil(bestDh * 150),
+        // the alarm list: every set alarm marked "show until it rings", soonest first
+        var rows = [];
+        if (L.showAlarms)
+            for (var k = 0; k < D.alarms.length; k++) {
+                var al = D.alarms[k];
+                if (al.on && al.listed && al.nextAt) rows.push(al);
+            }
+        rows.sort(function (x, y) {
+            return x.nextAt - y.nextAt;
+        });
+        rows = rows.slice(0, L.alarmCount || 5);
+        drawList(rows, now, L.show24h);
+        if (best && L.showNext && !rows.length) {
+            var secs = Math.max(0, Math.ceil((bestAt - now) / 1000)),
                 tp = best.time.split(':');
             $('next').innerHTML =
                 (best.icon || '⏰') +
@@ -140,7 +254,9 @@
             $('next').children[0].textContent = best.label || 'Alarm';
             $('next').style.display = '';
         } else $('next').style.display = 'none';
-        $('ring').style.display = Date.now() < ringUntil ? 'block' : 'none';
+        var showing = heldCount > 0 || Date.now() < ringUntil;
+        $('ring').style.display = showing && !ringBig ? 'block' : 'none';
+        $('big').style.display = showing && ringBig ? 'block' : 'none';
         fit();
     }
 
@@ -166,10 +282,12 @@
                         for (var i = 0; i < d.events.length; i++)
                             if (d.events[i].id > last) {
                                 last = d.events[i].id;
-                                ring(d.events[i].icon, d.events[i].label, '');
+                                if (d.events[i].kind === 'dismiss') ringUntil = 0;
+                                else ring(d.events[i]);
                             }
                         if (d.last < last) last = d.last;
                     }
+                    syncHeld(d.held || []);
                     tick();
                 } catch (e) {}
             }
