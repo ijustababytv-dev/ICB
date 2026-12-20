@@ -1,6 +1,7 @@
 'use strict';
 
 const mDomainHtml = require('../domain/html');
+const mColorScript = require('./card-color-script');
 
 /**
  * Animated "icon + number on it" look: the picture gently floats and glows with the live
@@ -35,9 +36,9 @@ function renderIconOverCardPage(card, query) {
         box.height
     }%;
        display:table;table-layout:fixed}
-  #inner{display:table-cell;vertical-align:middle;text-align:center;white-space:nowrap}
+  #inner{display:table-cell;vertical-align:middle;text-align:center;white-space:nowrap;color:${color}}
   #num{display:inline-block;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:bold;
-     color:${color};line-height:1.05;
+     color:inherit;line-height:1.05;
      text-shadow:0 3px 0 rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.85),0 0 24px rgba(160,80,255,.7)}
   #zoom{display:inline-block;transform-origin:50% 50%;transform:scale(${textScale / 100})}
   #goal{font-size:.55em;opacity:.92}
@@ -55,7 +56,7 @@ function renderIconOverCardPage(card, query) {
     <img src="/resource-art/${encodeURIComponent(card.image)}" alt="${mDomainHtml.escapeHtml(
         card.name
     )}">
-    <div id="box"><div id="inner"><span id="zoom"><span id="num">${
+    <div id="box"><div id="inner" class="cc"><span id="zoom"><span id="num">${
         card.count == null ? '?' : card.count
     }${goalHtml}</span></span></div></div>
   </div>
@@ -163,6 +164,7 @@ function renderIconOverCardPage(card, query) {
   if (goal != null) { pollGoal(); setInterval(pollGoal, 2000); }
 })();
 </script>
+<script>${mColorScript.colorPollScript(card.id)}</script>
 </body></html>`;
 }
 

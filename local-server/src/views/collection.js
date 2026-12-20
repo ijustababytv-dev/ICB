@@ -1,6 +1,8 @@
 'use strict';
 
 const mDomainHtml = require('../domain/html');
+const mDomainColors = require('../domain/card-colors');
+const mColorScript = require('./card-color-script');
 
 /** Ship collection artwork and slot positions in the initial HTML for Meld. */
 function renderCollectionCardPage(card, query) {
@@ -11,12 +13,18 @@ function renderCollectionCardPage(card, query) {
     // valueBox and polling the same /api/resource-trackers response.
     const width = Math.max(120, Number(query.get('w')) || 620);
     const slots = card.slots || [];
+    const GLOWS = {
+        light: '0 2px 0 rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.6)',
+        dark: '0 0 12px rgba(255,225,150,.85),0 0 30px rgba(255,170,60,.55),0 2px 5px rgba(0,0,0,.85)'
+    };
+    const valueColor = mDomainColors.cleanColor(card.valueColor) || '#ffffff';
+    const slotShadow = mDomainColors.isDark(valueColor) ? GLOWS.light : GLOWS.dark;
     const boxDivs = slots
         .map((slot) => {
             const box = slot.valueBox || { left: 10, top: 70, width: 20, height: 15 };
             return (
                 `<div class="box" style="left:${box.left}%;top:${box.top}%;width:${box.width}%;height:${box.height}%">` +
-                `<div class="inner" id="inner-${mDomainHtml.escapeHtml(
+                `<div class="inner cc" data-auto-shadow="1" id="inner-${mDomainHtml.escapeHtml(
                     slot.id
                 )}"><span id="n-${mDomainHtml.escapeHtml(slot.id)}">${
                     slot.count || 0
@@ -35,9 +43,9 @@ function renderCollectionCardPage(card, query) {
   #wrap img{width:100%;display:block}
   .box{position:absolute;display:table;table-layout:fixed}
   .inner{display:table-cell;vertical-align:middle;text-align:center;white-space:nowrap;
-     font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:bold;color:#ffffff;
+     font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:bold;color:${valueColor};
      line-height:1.05;
-     text-shadow:0 0 12px rgba(255,225,150,.85),0 0 30px rgba(255,170,60,.55),0 2px 5px rgba(0,0,0,.85)}
+     text-shadow:${slotShadow}}
 </style>
 </head>
 <body>
@@ -113,6 +121,7 @@ function renderCollectionCardPage(card, query) {
   setInterval(poll, 2000);
 })();
 </script>
+<script>${mColorScript.colorPollScript(card.id, GLOWS)}</script>
 </body></html>`;
 }
 

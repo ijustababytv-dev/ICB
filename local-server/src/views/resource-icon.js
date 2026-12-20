@@ -1,6 +1,7 @@
 'use strict';
 
 const mDomainHtml = require('../domain/html');
+const mColorScript = require('./card-color-script');
 
 /**
  * Simple "icon + number" look: a plain picture with the live count underneath.
@@ -32,7 +33,7 @@ function renderIconCardPage(card, query) {
   <img src="/resource-art/${encodeURIComponent(card.image)}" alt="${mDomainHtml.escapeHtml(
         card.name
     )}">
-  <div id="num">${card.count == null ? '?' : card.count}</div>
+  <div id="num" class="cc">${card.count == null ? '?' : card.count}</div>
 </div>
 <script>
 (function(){
@@ -80,6 +81,7 @@ function renderIconCardPage(card, query) {
   setInterval(poll, 2000);
 })();
 </script>
+<script>${mColorScript.colorPollScript(card.id)}</script>
 </body></html>`;
 }
 

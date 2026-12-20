@@ -2,6 +2,7 @@
 
 ## New Features
 
+- 2026-12-20: Font colour for every tracker. Each card on the Tracker Command Center has a Font colour row (12 swatches, or type a hex like `#ffcc00`, plus Reset). Works on all four looks (framed, icon under, icon on, multi-slot cards) and shows on stream within 2 seconds, no restart. Kept on this PC (`data/card-colors.json`). On a goal card the number still turns gold once the goal is reached. Needs a clean ICB restart once.
 - 2026-12-20: Amber Echo tracker now shows `collected / goal` ON the icon (animated, same look as Plant Fiber and Infected Essence) instead of under it. Goal starts at 1,000 and text size at 150%; change both on the Tracker Command Center. Counting is unchanged. Needs a clean ICB restart.
 - 2026-12-20: Text size for the number on icon-over trackers (Infected Essence, Plant Fiber, Spellcrafting, Sandy Paws Presents). On the Tracker Command Center each of those cards now has a Text size row (-10% / +10% or type a percent from 25 to 500) and the stream updates within 2 seconds, no restart. Infected Essence now starts at 150%. Kept on this PC (`data/card-text.json`). Needs a clean ICB restart once.
 - 2026-12-19: Plant Fiber tracker with a goal (`/plant-fiber.html`, animated). Counts every Plant Fiber you gather (Inventory gained only, counts up) and shows `collected / goal` in the middle of the fibre ring (goal starts at 1,000; change it on the Tracker Command Center). Needs a clean ICB restart and a cloud release for the new card.

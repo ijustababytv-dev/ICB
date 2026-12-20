@@ -2,6 +2,8 @@
 
 const mViewsCollection = require('./collection');
 const mDomainHtml = require('../domain/html');
+const mDomainColors = require('../domain/card-colors');
+const mColorScript = require('./card-color-script');
 const mViewsResourceIcon = require('./resource-icon');
 const mViewsResourceIconOver = require('./resource-icon-over');
 
@@ -19,9 +21,11 @@ function renderResourceCardPage(card, query) {
     // number is dark and readable; every other card keeps the white glowing look.
     const custom = /^#[0-9a-f]{3,8}$/i.test(card.valueColor || '');
     const valueColor = custom ? card.valueColor : '#ffffff';
-    const textShadow = custom
-        ? '0 2px 0 rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.6)'
-        : '0 0 16px rgba(255,225,150,.85),0 0 40px rgba(255,170,60,.55),0 3px 6px rgba(0,0,0,.85)';
+    const GLOWS = {
+        light: '0 2px 0 rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.6)',
+        dark: '0 0 16px rgba(255,225,150,.85),0 0 40px rgba(255,170,60,.55),0 3px 6px rgba(0,0,0,.85)'
+    };
+    const textShadow = mDomainColors.isDark(valueColor) ? GLOWS.light : GLOWS.dark;
     // Cards with a 'secondary' count (e.g. Ramen Plush) show BOTH numbers as
     // text in the one existing blank box - "<cooked> Ramen Cooked VS <count>
     // Plushies" - instead of a bare number. Two independently-updated spans so
@@ -61,7 +65,7 @@ function renderResourceCardPage(card, query) {
   <img src="/resource-art/${encodeURIComponent(card.image)}" alt="${mDomainHtml.escapeHtml(
         card.name
     )}">
-  <div id="box"><div id="inner">${innerMarkup}</div></div>
+  <div id="box"><div id="inner" class="cc" data-auto-shadow="1">${innerMarkup}</div></div>
 </div>
 <script>
 (function(){
@@ -121,6 +125,7 @@ function renderResourceCardPage(card, query) {
   setInterval(poll, 2000);
 })();
 </script>
+<script>${mColorScript.colorPollScript(card.id, GLOWS)}</script>
 </body></html>`;
 }
 

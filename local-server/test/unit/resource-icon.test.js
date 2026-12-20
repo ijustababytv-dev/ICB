@@ -9,7 +9,7 @@ const card = { id: 'gift', name: 'Gift', image: 'GIFT.png', count: 7 };
 test('icon-under cards render a plain picture with the number beneath it', () => {
     const html = renderResourceCardPage({ ...card, layout: 'icon-under' }, new URLSearchParams());
     assert.match(html, /<img src="\/resource-art\/GIFT\.png"/);
-    assert.match(html, /<div id="num">7<\/div>/);
+    assert.match(html, /<div id="num" class="cc">7<\/div>/);
     assert.doesNotMatch(html, /id="box"/);
 });
 
@@ -35,4 +35,12 @@ test('icon-over motion can be switched off with anim=0', () => {
         new URLSearchParams('anim=0')
     );
     assert.doesNotMatch(html, /animation:float/);
+});
+
+test('every look carries the colour class so a picked font colour reaches the stream', () => {
+    for (const layout of [undefined, 'icon-under', 'icon-over']) {
+        const html = renderResourceCardPage({ ...card, layout }, new URLSearchParams());
+        assert.match(html, /class="cc"/);
+        assert.match(html, /\/api\/card-colors/);
+    }
 });

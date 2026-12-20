@@ -189,6 +189,7 @@ function rtRender() {
       }
       ${rtGoalMarkup(c)}
       ${rtTextMarkup(c)}
+      ${rtColorMarkup(c)}
     </div>`;
                 })()
             )

@@ -6,6 +6,7 @@ const { serveArt } = require('./assets/public-files');
 const definitions = require('../config/resource-trackers.json');
 const cardGoals = require('./card-goals');
 const cardText = require('./card-text');
+const cardColors = require('./card-colors');
 const RESOURCE_ART_DIR = path.join(config.APP_DIR, 'assets/resources');
 
 /**
@@ -21,7 +22,8 @@ function withLocalLook(card) {
     for (const key of ['image', 'valueBox']) {
         if (card[key] !== undefined && definition[key] !== undefined) look[key] = definition[key];
     }
-    if (definition.valueColor !== undefined) look.valueColor = definition.valueColor;
+    const color = cardColors.colorFor(card.id, definition.valueColor);
+    if (color !== null) look.valueColor = color;
     if (definition.layout !== undefined) look.layout = definition.layout;
     if (definition.goalDefault !== undefined)
         look.goal = cardGoals.goalFor(card.id, definition.goalDefault);
@@ -64,6 +66,7 @@ function findResourceCard(id) {
                   definition.goalDefault === undefined
                       ? undefined
                       : cardGoals.goalFor(id, definition.goalDefault),
+              valueColor: cardColors.colorFor(id, definition.valueColor) || undefined,
               textScale:
                   definition.layout === 'icon-over'
                       ? cardText.scaleFor(id, definition.textScaleDefault)
