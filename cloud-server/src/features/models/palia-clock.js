@@ -233,7 +233,8 @@ module.exports = function createModel(context, exports) {
                     ])
                         if (l[k] !== undefined && Number.isFinite(Number(l[k])))
                             L[k] = Math.max(lo, Math.min(hi, Number(l[k])));
-                    if (['night', 'palia', 'pink', 'glass'].includes(l.theme)) L.theme = l.theme;
+                    if (['night', 'palia', 'pink', 'glass', 'xmas'].includes(l.theme))
+                        L.theme = l.theme;
                 }
                 if (Array.isArray(b.alarms))
                     pc.alarms = b.alarms

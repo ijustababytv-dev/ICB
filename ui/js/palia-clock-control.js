@@ -119,6 +119,15 @@ function showVal(k, v) {
         };
 });
 
+// Christmas is a local override (the cloud does not know it yet)
+var themeSel = document.querySelector('[data-l="theme"]');
+var themeSynced = false;
+themeSel.onchange = function () {
+    var xmas = themeSel.value === 'xmas';
+    api('/api/clock-theme', { theme: xmas ? 'xmas' : '' });
+    if (!xmas) post({ set: { look: { theme: themeSel.value } } });
+};
+
 // alarms
 var HOURS = '';
 for (var h = 1; h <= 12; h++) HOURS += '<option>' + h + '</option>';
@@ -189,6 +198,7 @@ function drawAlarms() {
                 '</div>'
             );
         }).join('') || '<div class="note">No alarms yet.</div>';
+    if (typeof tickNow === 'function') tickNow(); // fill the "next in" text right away
 }
 
 function setT(i, h12, m, pm) {
@@ -294,6 +304,23 @@ function quick() {
     $('ql').value = '';
 }
 
+// The cloud sends each alarm's next ring time and list switch. Until it has the newest release it
+// does not, so work them out here (same Palia time rule, one-time alarms use `until`).
+function fillAlarmDefaults(alarms, nowMs) {
+    alarms.forEach(function (a) {
+        if (a.listed === undefined) a.listed = !!a.once;
+        if (a.nextAt !== undefined) return;
+        if (a.once && a.until) {
+            a.nextAt = a.until > nowMs ? a.until : 0;
+            return;
+        }
+        var p = a.time.split(':'),
+            dh = (Number(p[0]) + Number(p[1]) / 60 - paliaHours(nowMs) + 24) % 24;
+        if (dh < 1 / 240) dh += 24;
+        a.nextAt = nowMs + dh * 150000;
+    });
+}
+
 function tickNow() {
     var now = Date.now() + off,
         ph = paliaHours(now),
@@ -334,6 +361,7 @@ function load() {
         .then(function (d) {
             D = d;
             off = d.now - Date.now();
+            fillAlarmDefaults(d.alarms, d.now);
             $('health').textContent = 'ICB connected';
             $('health').className = 'health';
             [].forEach.call(document.querySelectorAll('[data-s]'), function (el) {
@@ -355,6 +383,17 @@ function load() {
                 }
             });
             filled = true;
+            if (!themeSynced) {
+                themeSynced = true;
+                fetch('/api/clock-theme')
+                    .then(function (r) {
+                        return r.json();
+                    })
+                    .then(function (t) {
+                        if (t.theme) themeSel.value = t.theme;
+                    })
+                    .catch(function () {});
+            }
             showRinging(d);
             if (d.look && d.look.tz !== myTz() && myTz()) post({ set: { tz: myTz() } });
             if (!dirty) {

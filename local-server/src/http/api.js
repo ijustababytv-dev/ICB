@@ -54,6 +54,8 @@ async function handleApi(req, res, url) {
         return require('../routes/activity').handleActivityApi(req, res, url);
     if (path === '/api/sprites/import-local' && req.method === 'POST')
         return require('../inputs/sprite-import').handleSpriteImport(req, res);
+    if (path === '/api/clock-theme')
+        return require('../routes/clock-theme').handleClockThemeApi(req, res, path, req.method);
     if (path === '/api/card-colors' || path.startsWith('/api/card-colors/'))
         return require('../routes/card-colors').handleCardColorsApi(req, res, path, req.method);
     if (path === '/api/card-text' || path.startsWith('/api/card-text/'))

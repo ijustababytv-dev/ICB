@@ -45,3 +45,17 @@
   #list { display: none; margin-top: .5em; }
   #list .li { display: block; margin-top: .25em; font-size: .7em; padding: .3em .6em; border-radius: .7em; background: rgba(255,255,255,.07); border: .07em solid rgba(255,255,255,.12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #list .li b { color: #fcd34d; } #list .li .lt { opacity: .7; }
+  /* Christmas theme (Baby, 2026-12-20): red and green, gold border, twinkling lights, falling snow */
+  #card.xmas { background: linear-gradient(160deg, rgba(120,16,28,.96), rgba(14,70,40,.96)); border-color: rgba(252,211,77,.8); box-shadow: 0 .8em 2em rgba(0,0,0,.6), 0 0 1.5em rgba(239,68,68,.4); }
+  #card.xmas .lbl { color: #fde68a; }
+  #card.xmas #time { text-shadow: 0 0 .4em rgba(252,211,77,.7); }
+  #card.xmas:before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: .5em; opacity: .95; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #ef4444 0, #ef4444 .17em, transparent .2em) 0 0 / 2.4em .5em repeat-x, radial-gradient(circle at 50% 50%, #fbbf24 0, #fbbf24 .17em, transparent .2em) .8em 0 / 2.4em .5em repeat-x, radial-gradient(circle at 50% 50%, #22c55e 0, #22c55e .17em, transparent .2em) 1.6em 0 / 2.4em .5em repeat-x;
+    -webkit-animation: xlights 1.2s ease-in-out infinite alternate; animation: xlights 1.2s ease-in-out infinite alternate; }
+  #card.xmas:after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: .8;
+    background: radial-gradient(circle, #fff 0, #fff .08em, transparent .11em) 0 0 / 3em 3em, radial-gradient(circle, #fff 0, #fff .06em, transparent .09em) 1.1em 1.4em / 2.3em 2.3em;
+    -webkit-animation: xsnow 6s linear infinite; animation: xsnow 6s linear infinite; }
+  @-webkit-keyframes xlights { from { opacity: .45; } to { opacity: 1; } } @keyframes xlights { from { opacity: .45; } to { opacity: 1; } }
+  @-webkit-keyframes xsnow { to { background-position: .6em 3em, 1.7em 3.7em; } } @keyframes xsnow { to { background-position: .6em 3em, 1.7em 3.7em; } }
+  #big.xmas #bigBox { border-color: #fcd34d; background: linear-gradient(160deg, rgba(120,16,28,.97), rgba(14,70,40,.97)); }
+  #big.xmas #bigT { color: #fef3c7; }

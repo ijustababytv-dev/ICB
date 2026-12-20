@@ -20,9 +20,9 @@ function setup(alarms) {
             logger: console,
             config: { DATA_DIR: '/data' },
             storage: {
-                readJson: (file, fallback) => store[file.split('/').pop()] || fallback,
+                readJson: (file, fallback) => store[file.split(/[\\/]/).pop()] || fallback,
                 writeJson: (file, value) => {
-                    store[file.split('/').pop()] = JSON.parse(JSON.stringify(value));
+                    store[file.split(/[\\/]/).pop()] = JSON.parse(JSON.stringify(value));
                 }
             },
             events: { broadcast() {} },

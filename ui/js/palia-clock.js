@@ -185,6 +185,24 @@
         }
     }
 
+    // The cloud sends each alarm's next ring time and list switch. Until the cloud has the newest
+    // release it does not, so work them out here (same Palia time rule, one-time alarms use `until`).
+    function fillAlarmDefaults(alarms, nowMs) {
+        for (var i = 0; i < alarms.length; i++) {
+            var a = alarms[i];
+            if (a.listed === undefined) a.listed = !!a.once;
+            if (a.nextAt !== undefined) continue;
+            if (a.once && a.until) {
+                a.nextAt = a.until > nowMs ? a.until : 0;
+                continue;
+            }
+            var p = a.time.split(':'),
+                dh = (Number(p[0]) + Number(p[1]) / 60 - paliaHours(nowMs) + 24) % 24;
+            if (dh < 1 / 240) dh += 24;
+            a.nextAt = nowMs + dh * 150000;
+        }
+    }
+
     function tick() {
         if (!D) return;
         var L = D.look,
@@ -193,7 +211,9 @@
             h = Math.floor(ph),
             m = Math.floor((ph % 1) * 60);
         $('wrap').style.opacity = D.visible ? 1 : 0;
-        $('card').className = L.theme === 'night' ? '' : L.theme;
+        var theme = localTheme || L.theme;
+        $('card').className = theme === 'night' ? '' : theme;
+        $('big').className = theme === 'xmas' ? 'xmas' : '';
         $('title').textContent = D.title || 'Palia Time';
         var t = fmt(h, m, L.show24h),
             sp = t.indexOf(' ');
@@ -230,10 +250,10 @@
         }
         // the alarm list: every set alarm marked "show until it rings", soonest first
         var rows = [];
-        if (L.showAlarms)
+        if (L.showAlarms !== false)
             for (var k = 0; k < D.alarms.length; k++) {
                 var al = D.alarms[k];
-                if (al.on && al.listed && al.nextAt) rows.push(al);
+                if (al.on && al.listed && al.nextAt > now) rows.push(al);
             }
         rows.sort(function (x, y) {
             return x.nextAt - y.nextAt;
@@ -260,7 +280,22 @@
         fit();
     }
 
+    var localTheme = '';
+    function pollTheme() {
+        var t = new XMLHttpRequest();
+        t.open('GET', '/api/clock-theme?t=' + Date.now(), true);
+        t.timeout = 3000;
+        t.onreadystatechange = function () {
+            if (t.readyState !== 4 || t.status !== 200) return;
+            try {
+                localTheme = JSON.parse(t.responseText).theme || '';
+            } catch (e) {}
+        };
+        t.send();
+    }
+
     function poll() {
+        pollTheme();
         var x = new XMLHttpRequest();
         x.open(
             'GET',
@@ -274,6 +309,7 @@
                 try {
                     var d = JSON.parse(x.responseText);
                     D = d;
+                    fillAlarmDefaults(d.alarms || [], d.now || Date.now());
                     off = window.ICBClock ? window.ICBClock.now() - Date.now() : d.now - Date.now();
                     if (!started) {
                         last = d.last;
