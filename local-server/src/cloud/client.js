@@ -1,4 +1,5 @@
 'use strict';
+const http = require('node:http');
 const https = require('node:https');
 
 /** Make bounded HTTPS requests from Node only; browsers never receive cloud bearer tokens. */
@@ -7,7 +8,15 @@ function request(base, route, method = 'GET', body, token) {
         let url;
         try {
             url = new URL(base);
-            if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash)
+            // https always; plain http only for ICB's own backend on this PC (loopback).
+            const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+            if (
+                !(url.protocol === 'https:' || (url.protocol === 'http:' && loopback)) ||
+                url.username ||
+                url.password ||
+                url.search ||
+                url.hash
+            )
                 throw new Error();
             if (!route.startsWith('/') || route.startsWith('//') || route.includes('#'))
                 throw new Error();
@@ -18,7 +27,7 @@ function request(base, route, method = 'GET', body, token) {
             return reject(new Error('invalid_cloud_url'));
         }
         const payload = body === undefined ? null : JSON.stringify(body);
-        const req = https.request(
+        const req = (url.protocol === 'http:' ? http : https).request(
             url,
             {
                 method,

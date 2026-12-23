@@ -31,6 +31,17 @@ function createApp(db, logger = (entry) => console.info(JSON.stringify(entry))) 
         next();
     });
     app.get('/healthz', (_req, res) => res.json({ ok: true }));
+    // ICB on this PC: stop-icb-clean.bat asks for a clean shutdown so the database folder closes safely.
+    if (process.env.ICB_LOCAL_DB === 'pglite')
+        app.post('/local/shutdown', (req, res) => {
+            if (
+                req.headers['x-icb-local'] !== '1' ||
+                !/^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(req.ip)
+            )
+                return res.status(403).json({ ok: false, code: 'local_only' });
+            res.json({ ok: true });
+            return setImmediate(() => process.emit('SIGTERM'));
+        });
     app.use(express.json({ limit: '256kb', strict: true }));
     app.use('/v1', authRoutes(db));
     app.use('/v1', authenticate(db));

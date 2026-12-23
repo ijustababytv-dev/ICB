@@ -6,9 +6,10 @@ const path = require('node:path');
 // The only environment setting is a public API URL; remembered tokens use Windows DPAPI separately.
 const cloudEnvFile = path.resolve(__dirname, '../.env');
 if (!process.env.ICB_CLOUD_API_URL && fs.existsSync(cloudEnvFile)) {
-    const match = /^ICB_CLOUD_API_URL=(https:\/\/[^\r\n]+)$/m.exec(
-        fs.readFileSync(cloudEnvFile, 'utf8')
-    );
+    const match =
+        /^ICB_CLOUD_API_URL=(https:\/\/[^\r\n]+|http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?[^\r\n]*)$/m.exec(
+            fs.readFileSync(cloudEnvFile, 'utf8')
+        );
     if (match) process.env.ICB_CLOUD_API_URL = match[1].trim();
 }
 

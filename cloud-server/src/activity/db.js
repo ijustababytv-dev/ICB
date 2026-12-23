@@ -6,6 +6,8 @@ const { fail } = require('./errors');
 
 /** Cache service credentials briefly and rebuild pools after rotation or authentication failure. */
 function createDatabase(env = process.env) {
+    // ICB on this PC: PostgreSQL-in-a-folder, no AWS and no installed database server.
+    if (env.ICB_LOCAL_DB === 'pglite') return require('./local-db').createLocalDatabase(env);
     const secrets = new SecretsManagerClient({});
     let active;
     let refreshing;
