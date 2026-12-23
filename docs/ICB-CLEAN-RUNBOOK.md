@@ -1,5 +1,9 @@
 # ICB Clean Runbook
 
+> **Service retired on 2026-12-20.** The ICB API and deployment credentials
+> are gone. Cloud sign-in and overlay access will fail until a new backend
+> is provisioned and configured. A restart or code release cannot restore them.
+
 ## Unicorn Jar attendance and sizing
 
 The Giveaway dashboard has **Only people who chat today can win**, enabled by default.

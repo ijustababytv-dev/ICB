@@ -1,5 +1,9 @@
 # ICB Clean
 
+> **Service retired on 2026-12-20.** The AWS API is offline. Cloud sign-in,
+> dashboards and overlays require a working backend. Starting the local server
+> alone cannot restore access. See the [AWS retirement notes](terraform/AWS.md).
+
 ICB (IJUSTABABY Control Bridge) is a local control center for Palia resource tracking, stream tools, and read-only Meld Studio overlays. This checkout is the active project; `C:\StreamLive` and older ICB folders are legacy.
 
 This README is the overview and quick start. Operating and recovery procedures are in [the runbook](docs/ICB-CLEAN-RUNBOOK.md).

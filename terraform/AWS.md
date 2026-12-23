@@ -1,6 +1,10 @@
 # AWS operations and credentials
 
-Updated 2026-11-08. This is the operator guide for ICB's AWS setup.
+**Retired on 2026-12-20.** The ICB API, worker, release bucket and dedicated
+deployment user were removed. The key in any existing `.env.aws` is invalid.
+The former API URL and release commands no longer work. The instructions below
+describe the previous deployment.
+
 Command examples and plain file paths below are relative to the repository root.
 Terraform under [terraform/](README.md) defines infrastructure;
 [database/](../database/README.md) holds SQL object definitions and recovery tools.
