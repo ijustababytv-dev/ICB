@@ -10,7 +10,8 @@ async function handleCardGoalsApi(req, res, pathname, method) {
         if (pathname === '/api/card-goals' && method === 'GET')
             return mHttpResponse.sendJson(res, 200, {
                 ok: true,
-                goals: mCardGoals.allGoals()
+                goals: mCardGoals.allGoals(),
+                eligible: mCardGoals.eligibleIds()
             });
         const match = /^\/api\/card-goals\/([a-z0-9-]{1,60})$/.exec(pathname);
         if (match && method === 'PUT') {

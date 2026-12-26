@@ -17,7 +17,13 @@ function renderIconOverCardPage(card, query) {
     const custom = /^#[0-9a-f]{3,8}$/i.test(card.valueColor || '');
     const color = custom ? card.valueColor : '#ffffff';
     const hasGoal = card.goal !== undefined && card.goal !== null;
-    const goalHtml = hasGoal ? ` / ${Number(card.goal).toLocaleString('en-US')}` : '';
+    // With a goal the number is stacked like a fraction: collected on top, a line, the goal below.
+    const stacked = (cur) =>
+        hasGoal
+            ? `<span id="cur">${cur}</span><span id="bar"></span><span id="goal">${Number(
+                  card.goal
+              ).toLocaleString('en-US')}</span>`
+            : cur;
     const textScale = Number(card.textScale) > 0 ? Number(card.textScale) : 100;
     const float = animated ? 'animation:float 3.6s ease-in-out infinite;' : '';
     const glow = animated ? 'animation:glow 2.4s ease-in-out infinite;' : '';
@@ -41,10 +47,13 @@ function renderIconOverCardPage(card, query) {
      color:inherit;line-height:1.05;
      text-shadow:0 3px 0 rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.85),0 0 24px rgba(160,80,255,.7)}
   #zoom{display:inline-block;transform-origin:50% 50%;transform:scale(${textScale / 100})}
-  #goal{font-size:.55em;opacity:.92}
+  #cur{display:block}
+  #bar{display:block;height:0;border-top:.07em solid currentColor;margin:.06em 0}
+  #goal{display:block;font-size:.62em;opacity:.92}
   #num.reached{color:#ffd54a}
   body.custom-color #num.reached{color:inherit}
   #num.pop{animation:pop .5s ease-out}
+  html.still #stage,html.still #stage img,html.still #num{animation:none !important}
   @keyframes float{0%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3.5%) rotate(1.5deg)}100%{transform:translateY(0) rotate(-1.5deg)}}
   @keyframes glow{0%{filter:drop-shadow(0 0 4px rgba(190,120,255,.35))}50%{filter:drop-shadow(0 0 16px rgba(220,160,255,.9))}100%{filter:drop-shadow(0 0 4px rgba(190,120,255,.35))}}
   @keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.4)}100%{transform:scale(1)}}
@@ -57,14 +66,15 @@ function renderIconOverCardPage(card, query) {
     <img src="/resource-art/${encodeURIComponent(card.image)}" alt="${mDomainHtml.escapeHtml(
         card.name
     )}">
-    <div id="box"><div id="inner" class="cc"><span id="zoom"><span id="num">${
+    <div id="box"><div id="inner" class="cc"><span id="zoom"><span id="num">${stacked(
         card.count == null ? '?' : card.count
-    }${goalHtml}</span></span></div></div>
+    )}</span></span></div></div>
   </div>
 </div>
 <script>
 (function(){
   var animated = ${animated ? 'true' : 'false'};
+  var motion = true;
   var box = document.getElementById('box');
   var inner = document.getElementById('inner');
   var num = document.getElementById('num');
@@ -84,8 +94,8 @@ function renderIconOverCardPage(card, query) {
   }
   function paint(){
     var cur = count == null ? '?' : group(count);
-    num.innerHTML = '<span id="cur">' + cur + '</span>' +
-      (goal == null ? '' : '<span id="goal"> / ' + group(goal) + '</span>');
+    num.innerHTML = goal == null ? cur :
+      '<span id="cur">' + cur + '</span><span id="bar"></span><span id="goal">' + group(goal) + '</span>';
     num.className = num.className.replace(/\\s*reached/, '');
     if (goal != null && count != null && count >= goal) { num.className += ' reached'; }
     size();
@@ -101,6 +111,21 @@ function renderIconOverCardPage(card, query) {
       } catch (e) { }
     };
     g.send();
+  }
+  function pollAnim(){
+    var a = new XMLHttpRequest();
+    a.open('GET', '/api/card-anim?_=' + new Date().getTime(), true);
+    a.onreadystatechange = function(){
+      if (a.readyState !== 4 || a.status !== 200) { return; }
+      try {
+        var v = JSON.parse(a.responseText).anim[${JSON.stringify(card.id)}];
+        if (typeof v === 'boolean' && v !== motion) {
+          motion = v;
+          document.documentElement.className = v ? '' : 'still';
+        }
+      } catch (e) { }
+    };
+    a.send();
   }
   function pollText(){
     var t = new XMLHttpRequest();
@@ -120,9 +145,9 @@ function renderIconOverCardPage(card, query) {
   function size(){
     var h = box.offsetHeight;
     if (h <= 0) { return; }
-    var fs = Math.round(h * 0.78), guard = 0;
+    var fs = Math.round(h * (goal == null ? 0.78 : 0.46)), guard = 0;
     num.style.fontSize = fs + 'px';
-    while (num.offsetWidth > box.offsetWidth && fs > 8 && guard < 120) {
+    while ((num.offsetWidth > box.offsetWidth || (goal != null && num.offsetHeight > box.offsetHeight)) && fs > 8 && guard < 120) {
       fs -= 1; num.style.fontSize = fs + 'px'; guard++;
     }
   }
@@ -146,7 +171,7 @@ function renderIconOverCardPage(card, query) {
             var c = list[i].count;
             count = c;
             paint();
-            if (animated && last !== null && c !== last) {
+            if (animated && motion && last !== null && c !== last) {
               restart(num, 'pop');
               restart(stage, 'hop');
             }
@@ -162,7 +187,8 @@ function renderIconOverCardPage(card, query) {
   size(); poll();
   setInterval(poll, 2000);
   pollText(); setInterval(pollText, 2000);
-  if (goal != null) { pollGoal(); setInterval(pollGoal, 2000); }
+  pollAnim(); setInterval(pollAnim, 2000);
+  pollGoal(); setInterval(pollGoal, 2000);
 })();
 </script>
 <script>${mColorScript.colorPollScript(card.id)}</script>

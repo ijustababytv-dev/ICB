@@ -189,6 +189,7 @@ function rtRender() {
       }
       ${rtGoalMarkup(c)}
       ${rtTextMarkup(c)}
+      ${rtAnimMarkup(c)}
       ${rtColorMarkup(c)}
     </div>`;
                 })()
@@ -284,13 +285,38 @@ function rtBindDrag(g) {
     });
 }
 
+/** Cards that mirror the one main total: their number is corrected through /api/live/<name>/correct. */
+const RT_MIRRORED = { 'amber-echo': 'amber', essence: 'essence' };
+
+/** Turn a set/adjust on a mirrored card into the deliberate correction the backend accepts. */
+function rtMirrorRoute(url, body) {
+    const match = /^\/api\/resource-trackers\/([a-z0-9-]+)\/(set|adjust)$/.exec(url);
+    const card = match && RT && RT.cards && RT.cards.find((c) => c.id === match[1]);
+    if (!card || card.mode !== 'lifetime' || !RT_MIRRORED[card.id]) return null;
+    const current = Number(card.count) || 0;
+    const value = match[2] === 'set' ? Number(body.value) : current + Number(body.delta);
+    return {
+        url: '/api/live/' + RT_MIRRORED[card.id] + '/correct',
+        body: { value: Math.max(0, Math.trunc(value)) }
+    };
+}
+
 async function rtCall(url, body, method = 'PUT') {
+    const mirrored = rtMirrorRoute(url, body || {});
+    if (mirrored) {
+        url = mirrored.url;
+        body = mirrored.body;
+    }
     const r = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body || {})
     });
     const d = await r.json().catch(() => ({}));
+    if (mirrored && d.ok) {
+        const fresh = await (await fetch('/api/resource-trackers', { cache: 'no-store' })).json();
+        if (fresh.resourceTrackers) d.resourceTrackers = fresh.resourceTrackers;
+    }
     if (d.resourceTrackers) {
         RT = d.resourceTrackers;
         rtRender();

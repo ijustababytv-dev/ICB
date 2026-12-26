@@ -2,6 +2,7 @@
 
 const mDomainHtml = require('../domain/html');
 const mColorScript = require('./card-color-script');
+const mExtras = require('./card-extras-script');
 
 /**
  * Simple "icon + number" look: a plain picture with the live count underneath.
@@ -26,6 +27,7 @@ function renderIconCardPage(card, query) {
          width * 0.3
      )}px;line-height:1.15;padding-bottom:.1em;white-space:nowrap;margin-top:1%;
      text-shadow:0 3px 0 rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.7),0 0 30px rgba(120,60,200,.6)}
+  ${mExtras.STACK_CSS}
 </style>
 </head>
 <body>
@@ -40,6 +42,8 @@ function renderIconCardPage(card, query) {
   var num = document.getElementById('num');
   var wrap = document.getElementById('wrap');
   var base = Math.round(wrap.offsetWidth * 0.3);
+  var count = null;
+  window.icbX = { goal: null, scale: 100 };
   function group(v){
     var s = String(v), out = '', c = 0;
     for (var i = s.length - 1; i >= 0; i--) {
@@ -49,12 +53,20 @@ function renderIconCardPage(card, query) {
     return out;
   }
   function size(){
-    var fs = base, guard = 0;
+    var fs = Math.round(base * window.icbX.scale / 100), guard = 0;
     num.style.fontSize = fs + 'px';
     while (num.scrollWidth > wrap.offsetWidth && fs > 12 && guard < 120) {
       fs -= 2; num.style.fontSize = fs + 'px'; guard++;
     }
   }
+  function paint(){
+    var cur = count == null ? '?' : group(count);
+    var g = window.icbX.goal;
+    num.innerHTML = g == null ? cur :
+      '<span id="cur">' + cur + '</span><span id="bar"></span><span id="goal">' + group(g) + '</span>';
+    size();
+  }
+  window.icbRepaint = paint;
   function poll(){
     var x = new XMLHttpRequest();
     x.open('GET', '/api/resource-trackers?src=${encodeURIComponent(
@@ -67,8 +79,8 @@ function renderIconCardPage(card, query) {
         var list = (d.resourceTrackers && d.resourceTrackers.cards) || [];
         for (var i = 0; i < list.length; i++) {
           if (list[i].id === ${JSON.stringify(card.id)}) {
-            num.innerHTML = (list[i].count == null ? '?' : group(list[i].count));
-            size();
+            count = list[i].count;
+            paint();
             return;
           }
         }
@@ -82,6 +94,7 @@ function renderIconCardPage(card, query) {
 })();
 </script>
 <script>${mColorScript.colorPollScript(card.id)}</script>
+<script>${mExtras.extrasScript(card.id)}</script>
 </body></html>`;
 }
 

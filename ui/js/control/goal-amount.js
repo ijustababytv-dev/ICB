@@ -1,11 +1,15 @@
 /** Goal controls for tracker cards that have a goal (e.g. Infected Essence: 237 / 1,000). */
 let RTGOALS = {};
+let RTGOALELIGIBLE = [];
 
 async function rtGoalsLoad() {
     try {
         const r = await fetch('/api/card-goals');
         const d = await r.json();
-        if (d && d.ok) RTGOALS = d.goals || {};
+        if (d && d.ok) {
+            RTGOALS = d.goals || {};
+            RTGOALELIGIBLE = d.eligible || [];
+        }
     } catch (e) {
         /* keep the last goals */
     }
@@ -14,17 +18,21 @@ async function rtGoalsLoad() {
 /** Goal box and "collected so far" box for a card, or nothing when the card has no goal. */
 function rtGoalMarkup(c) {
     const goal = RTGOALS[c.id];
-    if (goal === undefined) return '';
+    if (goal === undefined && !RTGOALELIGIBLE.includes(c.id)) return '';
     const id = phEsc(c.id);
     const counting = c.mode === 'lifetime'; // a countdown card holds "left", not "collected"
-    const reached = (c.count || 0) >= goal;
-    const status = !counting
-        ? 'shows on stream after the next cloud release'
-        : reached
-        ? '— reached!'
-        : `· ${Math.max(0, goal - (c.count || 0)).toLocaleString()} to go`;
+    const reached = goal !== undefined && (c.count || 0) >= goal;
+    const status =
+        goal === undefined
+            ? 'not set'
+            : reached
+            ? `${goal.toLocaleString()} — reached!`
+            : `${goal.toLocaleString()} · ${Math.max(
+                  0,
+                  goal - (c.count || 0)
+              ).toLocaleString()} to go`;
     return `<div class="correct">
-        <span class="muted">Goal ${goal.toLocaleString()} ${status}</span>
+        <span class="muted">Goal ${status}</span>
         <input id="goalInput-${id}" type="number" min="1" step="1" placeholder="new goal (e.g. 2000)">
         <button data-rtgoal="${id}">Set goal</button></div>${
         counting

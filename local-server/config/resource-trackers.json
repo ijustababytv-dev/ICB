@@ -56,7 +56,10 @@
     {
       "id": "sweet-leaf",
       "name": "Sweet Leaf",
-      "image": "SWEET_LEAF.png",
+      "image": "SWEET_LEAF_ICON.png",
+      "layout": "icon-under",
+      "valueColor": "#ffffff",
+      "_note_2026_12_26": "2026-12-26: new picture-only art (SWEET_LEAF_ICON.png), icon-under look; its page ignores valueBox, kept only because every card must define one. Counting unchanged (session).",
       "tokens": [
         "itemtype_forage_spice_sweetleaves"
       ],
@@ -715,7 +718,10 @@
     {
       "id": "celebration-cake",
       "name": "Celebration Cake",
-      "image": "itemtype_c_dessert_celebrationcake.png",
+      "image": "CELEBRATION_CAKE_ICON.png",
+      "layout": "icon-under",
+      "valueColor": "#ffffff",
+      "_note_2026_12_26": "2026-12-26: new picture-only art (CELEBRATION_CAKE_ICON.png), icon-under look; its page ignores valueBox, kept only because every card must define one. Counting unchanged (countdown, startAt 50, 1 per cook line).",
       "tokens": [
         "itemtype_c_dessert_celebrationcake"
       ],

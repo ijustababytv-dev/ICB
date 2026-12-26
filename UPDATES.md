@@ -1,6 +1,10 @@
 # Updates
 
 ## New Features
+- 2026-12-26: Celebration Cake has new art: just the picture with the number underneath (no number box). It still counts down the same way. Restart ICB to see it.
+- 2026-12-26: Sweet Leaf has new art: just the picture with the number underneath (no number box). Counting is unchanged. Restart ICB to see it.
+- 2026-12-26: Every single-number tracker now has the full set of options on the Tracker Command Center: Set goal, Set collected, Text size and Font colour (framed and icon-under cards show the goal stacked under the number, like the icon-over ones). The animated cards (Amber Echo, Infected Essence, Sandy Paws Presents, Spellcrafting, Plant Fiber) also get a Turn animation on/off button (saved in `data/card-anim.json`, shows on stream within 2 seconds). Multi-number cards (collections, Ramen Plush) keep their own controls. Restart ICB, then refresh the dashboard with Ctrl+F5.
+- 2026-12-23: Cards with a goal (Infected Essence, Plant Fiber, Spellcrafting, Sandy Paws Presents, Amber Echo) now show the collected number ON TOP, a line, and the goal underneath, instead of `237 / 1,000` side by side. Also: Set collected / + / - / Reset now work on Amber Echo and Infected Essence.
 - 2026-12-22: ICB runs entirely on this PC again (AWS was retired 2026-12-20). The cloud backend now uses a built-in database stored in plain files (`data/icb-db`), nothing to install. Just run `start-icb-clean.bat`; the first start installs a few packages and asks you to choose an ICB sign-in. `stop-icb-clean.bat` closes the database cleanly. Old cloud counts are not recoverable; re-enter start numbers. See `docs/ICB-LOCAL-BACKEND.md`.
 
 - 2026-12-20: Palia Clock Christmas theme. On `/palia-clock-control.html` the Theme list now has Christmas (red and green card, gold border, twinkling lights, falling snow; the big alarm pop-up matches). It is saved on this computer in `data/clock-theme.json` (`/api/clock-theme`), so it works before the cloud release. Needs a clean ICB restart; refresh the clock layer in Meld.

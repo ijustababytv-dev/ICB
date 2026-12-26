@@ -32,7 +32,8 @@ function scaleFor(id, defaultScale) {
 function allScales() {
     const scales = {};
     for (const card of definitionsFile().cards) {
-        if (card.layout === 'icon-over') scales[card.id] = scaleFor(card.id, card.textScaleDefault);
+        if (!card.slots && !card.secondary)
+            scales[card.id] = scaleFor(card.id, card.textScaleDefault);
     }
     return scales;
 }

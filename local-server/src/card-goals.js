@@ -28,6 +28,12 @@ function goalFor(id, defaultGoal) {
     return mRules.goalFor(saved(), id, defaultGoal);
 }
 
+/** Any single-number card that counts up can have a goal (Baby, 2026-12-26). */
+function canHaveGoal(id) {
+    const card = definitionsFile().cards.find((c) => c.id === id);
+    return Boolean(card && !card.slots && !card.secondary && card.mode === 'lifetime');
+}
+
 /** Every goal card with its current goal (saved number, else its default). */
 function allGoals() {
     const goals = {};
@@ -35,12 +41,14 @@ function allGoals() {
         const goal = card.goalDefault === undefined ? null : goalFor(card.id, card.goalDefault);
         if (goal !== null) goals[card.id] = goal;
     }
+    for (const [id, goal] of Object.entries(saved())) if (canHaveGoal(id)) goals[id] = goal;
     return goals;
 }
 
 /** Save a goal for a goal card. Returns { ok, goals } or { ok: false, status, error }. */
 function setGoal(id, value) {
-    if (!(id in allGoals())) return { ok: false, status: 404, error: 'That card has no goal.' };
+    if (!(id in allGoals()) && !canHaveGoal(id))
+        return { ok: false, status: 404, error: 'That card has no goal.' };
     const goal = mRules.cleanGoal(value);
     if (goal === null)
         return {
@@ -52,4 +60,11 @@ function setGoal(id, value) {
     return { ok: true, goals: allGoals() };
 }
 
-module.exports = { goalFor, allGoals, setGoal };
+/** Ids of every card that can take a goal (so the dashboard can offer the box). */
+function eligibleIds() {
+    return definitionsFile()
+        .cards.filter((c) => canHaveGoal(c.id))
+        .map((c) => c.id);
+}
+
+module.exports = { goalFor, allGoals, setGoal, canHaveGoal, eligibleIds };

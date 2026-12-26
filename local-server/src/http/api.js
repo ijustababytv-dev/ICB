@@ -58,6 +58,8 @@ async function handleApi(req, res, url) {
         return require('../routes/clock-theme').handleClockThemeApi(req, res, path, req.method);
     if (path === '/api/card-colors' || path.startsWith('/api/card-colors/'))
         return require('../routes/card-colors').handleCardColorsApi(req, res, path, req.method);
+    if (path === '/api/card-anim' || path.startsWith('/api/card-anim/'))
+        return require('../routes/card-anim').handleCardAnimApi(req, res, path, req.method);
     if (path === '/api/card-text' || path.startsWith('/api/card-text/'))
         return require('../routes/card-text').handleCardTextApi(req, res, path, req.method);
     if (path === '/api/card-goals' || path.startsWith('/api/card-goals/'))

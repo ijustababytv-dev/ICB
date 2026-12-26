@@ -4,6 +4,7 @@ const mViewsCollection = require('./collection');
 const mDomainHtml = require('../domain/html');
 const mDomainColors = require('../domain/card-colors');
 const mColorScript = require('./card-color-script');
+const mExtras = require('./card-extras-script');
 const mViewsResourceIcon = require('./resource-icon');
 const mViewsResourceIconOver = require('./resource-icon-over');
 
@@ -58,6 +59,7 @@ function renderResourceCardPage(card, query) {
      font-size:${Math.round(width * (hasSecondary ? 0.05 : 0.09))}px;line-height:1.05;
      text-shadow:${textShadow}}
   .vs{font-size:.62em;opacity:.85;padding:0 .3em}
+  #n{display:inline-block}${mExtras.STACK_CSS}
 </style>
 </head>
 <body>
@@ -73,6 +75,8 @@ function renderResourceCardPage(card, query) {
   var box = document.getElementById('box');
   var inner = document.getElementById('inner');
   var n = document.getElementById('n');
+  var count = null;
+  window.icbX = { goal: null, scale: 100 };
   var c1 = hasSecondary ? document.getElementById('c1') : null;
   function group(v){
     var s = String(v), out = '', c = 0;
@@ -85,18 +89,29 @@ function renderResourceCardPage(card, query) {
   function size(){
     var h = box.offsetHeight;
     if (h <= 0) { return; }
-    var fs = Math.round(h * (hasSecondary ? 0.42 : 0.70));
+    var stacked = window.icbX.goal != null && !hasSecondary;
+    var fs = Math.round(h * (hasSecondary ? 0.42 : stacked ? 0.40 : 0.70));
     inner.style.fontSize = fs + 'px';
     // Width-sensitive: the combined secondary text is a sentence, and a manual
     // total such as a profit can be many digits - shrink until it fits the box.
     var w = box.offsetWidth;
     var guard = 0;
-    while (inner.scrollWidth > w && fs > 8 && guard < 120) {
+    while ((inner.scrollWidth > w || (stacked && n.offsetHeight > h)) && fs > 8 && guard < 120) {
       fs -= 1;
       inner.style.fontSize = fs + 'px';
       guard++;
     }
   }
+  function paint(){
+    if (hasSecondary) { return; }
+    var cur = count == null ? '?' : group(count);
+    var g = window.icbX.goal;
+    n.innerHTML = g == null ? cur :
+      '<span id="cur">' + cur + '</span><span id="bar"></span><span id="goal">' + group(g) + '</span>';
+    n.style.transform = window.icbX.scale === 100 ? '' : 'scale(' + (window.icbX.scale / 100) + ')';
+    size();
+  }
+  window.icbRepaint = function(){ paint(); size(); };
   function poll(){
     var x = new XMLHttpRequest();
     x.open('GET', '/api/resource-trackers?src=${encodeURIComponent(
@@ -110,7 +125,8 @@ function renderResourceCardPage(card, query) {
         var list = (d.resourceTrackers && d.resourceTrackers.cards) || [];
         for (var i = 0; i < list.length; i++) {
           if (list[i].id === ${JSON.stringify(card.id)}) {
-            n.innerHTML = (list[i].count == null ? '?' : group(list[i].count));
+            count = list[i].count;
+            if (hasSecondary) { n.innerHTML = (count == null ? '?' : group(count)); } else { paint(); }
             if (c1) { c1.innerHTML = (list[i].secondaryCount == null ? '?' : group(list[i].secondaryCount)); }
             size();
             return;
@@ -126,6 +142,7 @@ function renderResourceCardPage(card, query) {
 })();
 </script>
 <script>${mColorScript.colorPollScript(card.id, GLOWS)}</script>
+<script>${hasSecondary ? '' : mExtras.extrasScript(card.id)}</script>
 </body></html>`;
 }
 
