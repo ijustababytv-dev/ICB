@@ -1386,6 +1386,48 @@
             "height": 24
         },
         "_note_2026_12_19": "2026-12-19: Plant Fiber tracker with a goal. Baby gave ItemType_Material_PlantFiber (seen in her game log as DA_ItemType_Material_PlantFiber, so the token is itemtype_material_plantfiber). Gathering default: count up, lifetime, Inventory gained only. Animated icon-over look: the number sits in the hollow of the fibre ring and reads collected / goal (goalDefault 1000, she changes the goal on the Tracker Command Center). Art PLANT_FIBER_ICON.png (cleaned transparent edges)."
+    },
+    {
+      "id": "king-crab-plush",
+      "name": "King Crab Plush",
+      "image": "KING_CRAB_PLUSH_ICON.png",
+      "layout": "icon-under",
+      "valueColor": "#ffffff",
+      "tokens": [
+        "itemtype_decor_plush_crab01_king"
+      ],
+      "direction": "gained",
+      "eventSource": "inventory",
+      "mode": "lifetime",
+      "visible": true,
+      "_note_2026_12_26": "Built 2026-12-26. Baby gave token ItemType_Decor_Plush_Crab01_King (the logs write it lower case) and picture-only art (KING_CRAB_PLUSH_ICON.png). Same counting as the Blue Crab plushie: count up, lifetime, Inventory gained only, manual reset only. Icon-under look; its page ignores valueBox, kept only because every card must define one.",
+      "valueBox": {
+        "left": 26.33,
+        "top": 52.6,
+        "width": 46.98,
+        "height": 25.5
+      }
+    },
+    {
+      "id": "blue-crab-plush",
+      "name": "Blue Crab Plush",
+      "image": "BLUE_CRAB_PLUSH_ICON.png",
+      "layout": "icon-under",
+      "valueColor": "#ffffff",
+      "tokens": [
+        "itemtype_decor_plush_crab01_blue"
+      ],
+      "direction": "gained",
+      "eventSource": "inventory",
+      "mode": "lifetime",
+      "visible": true,
+      "_note_2026_12_26": "Built 2026-12-26. Baby gave token itemtype_decor_plush_crab01_blue and picture-only art (BLUE_CRAB_PLUSH_ICON.png). Count up, lifetime, Inventory gained only, manual reset only, same as King Crab Plush. The older Blue Crab card also has a Plushie box on this same token; both count it on their own.",
+      "valueBox": {
+        "left": 26.33,
+        "top": 52.6,
+        "width": 46.98,
+        "height": 25.5
+      }
     }
   ]
 }

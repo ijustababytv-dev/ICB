@@ -1,6 +1,8 @@
 # Updates
 
 ## New Features
+- 2026-12-26: New tracker Blue Crab Plush (`/blue-crab-plush.html`, picture with the number underneath). Counts up every Blue Crab Plush you gain (Inventory gained only), manual reset only, with goal, text size and colour options. The older Blue Crab card still has its own Plushie box. Restart ICB to see it.
+- 2026-12-26: New tracker King Crab Plush (`/king-crab-plush.html`, picture with the number underneath). Counts up every King Crab Plush you gain (Inventory gained only), manual reset only, and it has the goal, text size and colour options. Restart ICB to see it.
 - 2026-12-26: Celebration Cake has new art: just the picture with the number underneath (no number box). It still counts down the same way. Restart ICB to see it.
 - 2026-12-26: Sweet Leaf has new art: just the picture with the number underneath (no number box). Counting is unchanged. Restart ICB to see it.
 - 2026-12-26: Every single-number tracker now has the full set of options on the Tracker Command Center: Set goal, Set collected, Text size and Font colour (framed and icon-under cards show the goal stacked under the number, like the icon-over ones). The animated cards (Amber Echo, Infected Essence, Sandy Paws Presents, Spellcrafting, Plant Fiber) also get a Turn animation on/off button (saved in `data/card-anim.json`, shows on stream within 2 seconds). Multi-number cards (collections, Ramen Plush) keep their own controls. Restart ICB, then refresh the dashboard with Ctrl+F5.
